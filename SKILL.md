@@ -1,21 +1,31 @@
 ---
 name: exp
-description: Human-directed engineering for long-running AI coding projects. Run one selected stage, or explicitly use nh for autonomous execution after human clarification.
-argument-hint: <init|migrate|clarify|design|plan|review|dev|fix|uat|save|deploy> [plan|code|fix] [nh [uat] [deploy]]
+description: Human-directed engineering for long-lived AI coding projects. Describe a task and choose execution scope, or directly select an existing stage.
+argument-hint: <task description | stage> [plan|code|fix] [nh [uat] [deploy]]
 disable-model-invocation: true
 ---
 
 # exp
 
-Eleven stages. The user chooses the entry point and execution scope. An ordinary command runs one stage. Explicit `nh` continues through save; `nh deploy` then deploys and verifies availability to users. Human participation follows the execution rules below.
+Eleven existing stages. The user controls the task and execution scope. Task descriptions use the guided entry below; an ordinary explicit stage command runs one stage. Explicit `nh` continues through save; `nh deploy` then deploys and verifies availability to users. Human participation follows the execution rules below.
 
 ## Entry
 
-`/exp <stage> [review target] [nh [uat] [deploy]]` accepts three forms:
+Use `/exp <task description>` or the existing `/exp <stage> [review target] [nh [uat] [deploy]]` syntax.
 
-- **Stage name**: without `nh`, run only that stage; with `nh`, follow the stage map.
-- **No arguments**: briefly describe the current project state (whether `doc/` exists, uncommitted changes, and the last known work), then offer stage choices.
-- **Natural language**: explain which stage fits, offer it for confirmation, and run only that stage after selection.
+- **Task description**: keep the user's actual request, read the relevant existing material and infer the suitable existing entry and path. Do not ask the user to classify the task as a feature, bug or design, select dev/fix, or repeat the request in a popup. Do not replace the existing stage map with a new router.
+- **No arguments**: briefly describe the available project state (whether `doc/` exists, uncommitted changes and the last known work), then invite a task description in the main chat input. Do not open a task-category menu or a requirement-entry popup.
+- **Explicit stage command**: keep its existing meaning. Without `nh`, run only that stage; with `nh`, follow the stage map. Reuse supplied modifiers and settled configuration rather than opening a replacement setup form.
+
+For task descriptions, collect only unresolved execution settings in **one native multi-question form**, not separate calls for independent questions. If native controls are unavailable, group them in one message under the choice rules below. Reuse choices already made for this task. Include a missing first-use language choice in the same call when supported, under the unchanged language policy below. Omit settings that cannot affect the requested work; a request only to inspect, design, save or deploy does not imply a full development lifecycle.
+
+- **How to work**: recommend continuous progression where the entry supports `nh`; the user must explicitly select it. Map it to the existing `<entry> nh` behavior. Step-by-step participation retains ordinary stage boundaries and closing choices, with AI recommending the appropriate next action. A preselected recommendation or silence is not authorization.
+- **Independent review**: offer neither / plan only / implementation only / both. Recommend whether and where review is useful from the actual task; a small change may merit no review. The user decides. Translate the selection into the existing [per-target configuration](references/review.md#review-configuration), not a new review policy.
+    - Name the implementation target: `code` for feature implementation, `fix` for a repair. Show the resulting `plan`, `code` and `fix` 0/1 allowances in the requirement/review card. An unchecked target has no newly granted round; one implementation selection does not grant both code and fix reviews. Preserve earlier explicit target decisions, the shared fix diagnosis/repair allowance and all existing round limits.
+- **Additional operations**: offer neither / real-environment UAT / deploy / both. Keep UAT and deployment independently authorized and reuse an explicit publication request. Continuous mode adds the selected modifiers only to a supported `nh` entry. Step-by-step mode retains the authorization for the relevant later stages without automatically advancing or constructing invalid modifiers.
+    - Ordinary development normally ends after verification and save; authorized deployment also requires verified user availability. UAT is a verification activity, not a competing default endpoint. A task solely for acceptance/reproduction may end at UAT. Resolve missing environments and external-effect scope when they affect the action; do not reconfirm known authorization or treat a checkbox as unlimited permission.
+- **Human clarification remains unchanged**: follow [clarify.md](references/clarify.md), including its clickable choices, dependency-based rounds, grouped independent questions and human participation. The main chat input is for the initial request; do not force subsequent clarification answers there. Carry the setup choices into the requirement card, without asking the same settings again. Selecting continuous progression is not confirmation of requirements.
+- **Continue from reality**: after required human decisions, use the actual next unfinished stage in the selected mode. Design direction, feedback, finalization and handoff still follow [design.md](references/design.md); never synthesize unsupported `design nh` or add design without selection. Reuse completed work and verification. The setup form grants no extra writes, stages, review rounds or permission beyond the existing rules.
 
 Before running a stage, read `preferences.local.md` beside this installed `SKILL.md`, not in the managed project's working directory.
 
@@ -44,6 +54,11 @@ Before running a stage, read `preferences.local.md` beside this installed `SKILL
 - **Clarify always includes the human.** Obtain the user's clarification answers or confirmation of the requirement card. Do not reconfirm settled answers. If nothing needs clarification, show the card for confirmation. `clarify nh` only preselects subsequent execution; it is not confirmation of the requirements. Returning to clarify during nh follows the same rule.
 - **Deployment authorization**: `/exp deploy`, `nh deploy`, or an explicit request to publish authorizes the deployment in scope. Reuse the confirmed environment and scope (for example, production frontend/backend or a browser extension). Ask only for missing information that would change the deployment action; do not ask again for existing authorization.
 - **Options are reminders, not authorization.** Put the recommended option first, label it recommended, and always include a stop option. Execute only after the user selects.
+    - **Setup wording**: only the three entry settings use short `Question | purpose` titles and single-line `Label, concise explanation (Recommended)<padding>|stage → stage` options, localized to the chosen output language. Only the recommendation marker needs parentheses in the prose; keep explanations before the separator, not after the flow. Clarification questions retain their existing format.
+    - **Setup alignment**: align `|` within each question with spacing that the host preserves, without shortening meaning or relying on newlines. In the tested CJK widget, U+3000 full-width spaces preserved padding, and the recommendation row needed an extra U+2002 en space to compensate for punctuation width. Rendered width matters more than character count; other fonts/languages may differ. Do not create a calibration workflow, script or execution prerequisite for alignment, or claim a layout was verified when it was not.
+    - **Flow previews explain existing behavior; they do not schedule it.** Show only the task's applicable path and selected reviews/UAT/deployment. Merge setting fragments into one path after selection. Reuse, branching, retries, repair, authorized skips and completion still follow the original stage rules; do not run extra work to match a displayed arrow.
+    - **Stage annotations**: when clarify is in the actual path, display it as `clarify(learn)` to illustrate on-demand project understanding, which remains task-scoped and can occur throughout execution. There is no learn command, extra stage, full-repository reading duty or completion gate. `dev(TDD)` describes the existing development method, not another stage or human checkpoint.
+    - **Other choices**: lead with the user's action, with the actual stage command and scope as supporting information. The two participation modes use the same applicable engineering path; their difference is whether ordinary stage boundaries wait for the user. Name the actual endpoint and keep UAT/deployment authorization explicit.
     - **Clickable when available**: use the host's native choice controls (for example, `AskUserQuestion` or `request_user_input_async`). Use numbered text only if the host has no clickable control.
     - **Keep required choices pending; no countdown**: do not substitute a preselected recommendation, infer consent from silence, remove the question or end a required interaction because time passed. When an asynchronous control is available only during an active turn, keep the turn active with short, interruptible waits until an explicit answer or cancellation. A wait ending means only that waiting continues.
     - **Options last**: put summaries and card text before the options. Do not add directions such as “choose above.”

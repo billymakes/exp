@@ -2,16 +2,42 @@
 
 **Keep AI Coding Projects Healthy.**
 
-A human-directed engineering skill for long-running AI coding projects.
+A human-directed engineering skill for solo developers building and maintaining long-lived projects with AI coding agents.
 
 A feature can work today while the project becomes harder to change tomorrow. Repeated agent edits can leave overlapping helpers, fragile tests, stale documents and forgotten design decisions. exp gives your existing coding agent a way to keep those costs in view as the project evolves.
+
+## Quick start
+
+[Install exp](#install), then describe your task directly:
+
+```text
+/exp Add user activity statistics to the admin page.
+```
+
+Use your own words for what you want to build, fix or improve. exp identifies the appropriate existing stages; you do not have to classify the task or memorize commands. With only `/exp`, it invites you to describe the task in the main chat input.
+
+For an engineering task, unresolved settings are offered together in one form:
+
+- **How to work**: continue automatically after human clarification, or confirm each stage. Continuous progression is recommended when applicable and starts only after your selection.
+- **Independent review**: none, plan only, implementation only, or both. exp recommends; you decide. Review adds model work and token use. Small changes can proceed without it while retaining normal verification.
+- **Additional operations**: real-environment testing, deployment, both or neither. Their actual environments and external effects must be within the agreed scope.
+
+Then exp clarifies only the unresolved product decisions using clickable choices, grouping independent questions. It reuses what you have already said and selected. Requirement confirmation remains human; automatic progression does not remove important decisions or design direction/finalization.
+
+For ordinary development, continuous progression verifies the change and reconciles project documents. Deployment is included only when authorized and finishes with user-availability evidence. Real-environment testing is a verification activity within that work. Requests only for design, inspection, acceptance or an existing release retain their own scope rather than being forced through feature development.
+
+The compact flows beside the setup options explain the current task's path. They do not impose a fixed sequence or add gates. `clarify(learn)` signals on-demand project understanding throughout execution; it is not a new command or mandatory preliminary phase. `dev(TDD)` describes the existing development method. Only selected reviews and additional operations appear in the combined preview.
+
+On first use, you also choose the language for conversations and project documents. exp remembers it for later use with the same installation.
+
+Individual stage commands remain available as shortcuts. See [Advanced usage](#advanced-usage) when you need them.
 
 ## What exp focuses on
 
 - **Consolidate code, tests and documents.** After behavior is verified, absorb changes into existing structure instead of accumulating parallel mechanisms. Save also removes duplication and outdated material from the project's durable documents.
 - **Preserve the reasons behind decisions.** Keep important intent and rejected alternatives that code, tests and git cannot cheaply recover. Do not hoard information that is already clear in those sources.
-- **Find meaningful blind spots.** Use an independent subagent review with at most one round per target and three consequential findings. Local verification closes repairs; review is not an endless cleanup loop.
-- **Keep the human in control.** Run one selected stage by default. Explicit `nh` authorizes continuation; important requirements and product tradeoffs remain human decisions.
+- **Find meaningful blind spots when review is selected.** Use an independent subagent review with at most one round per target and three consequential findings. Local verification closes repairs; review is not an endless cleanup loop.
+- **Keep the human in control.** Run one selected stage by default, or explicitly authorize continuation. Important requirements and product tradeoffs remain human decisions.
 - **Require observable evidence.** Develop changed behavior red-to-green, start behavior-preserving work from a green baseline, and repair bugs from real fault evidence.
 
 These are design choices, not measured claims that exp is faster, cheaper or more effective than another workflow. exp does not add a separate task-state engine or promise unattended recovery after the host process exits.
@@ -39,7 +65,9 @@ On first use, exp asks which language to use and saves it in `preferences.local.
 - You can explicitly change the default later. A temporary language request does not change it, and changing it does not automatically translate existing documents.
 - The local file is git-ignored and excluded from the release archive. Preserve it when updating your installation. A read-only installation cannot persist it; exp reports that limitation rather than claiming the choice was saved.
 
-## Use
+## Advanced usage
+
+These commands are direct shortcuts to the same stages offered through the guided entry. Use whichever fits your task; you do not have to enter every command yourself.
 
 ```text
 /exp clarify                 Establish and confirm what should change
