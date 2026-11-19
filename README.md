@@ -50,6 +50,22 @@ For hosts that load skills from a user-managed directory, clone or copy the repo
 
 The package consists of plain instructions, references and one optional macOS Chrome helper. It has no required private bridge, custom MCP server, hook installation or always-running daemon.
 
+### Optional design companions
+
+`/exp design` works out of the box with zero external dependencies. If you want live browser element iteration, multi-model canvases or real-app UI references, install optional third-party skills or MCP plugins in your coding agent's standard skills/plugins directory **beside `exp`** (never inside `exp/`), so each host discovers them natively and updates stay independent:
+
+```bash
+# Cross-platform one-line installs (Agent Skills CLI; or use your host's plugin/skill manager)
+npx skills add pbakaus/impeccable                    # Live browser element variants & UI craft checks
+npx skills add superdesigndev/superdesign-skill      # Multi-model infinite canvas exploration
+
+# Update installed external skills anytime
+npx skills update
+```
+
+- For real-app screen references or existing design files, connect a UI reference or design MCP supported by your host (for example Mobbin or Figma).
+- On your first `/exp design` run with no optional companion installed, `exp` offers one non-blocking choice (continue with built-in or install) and saves it in `preferences.local.md` so it does not prompt again.
+
 ## First run: choose your language
 
 On first use, exp asks which language to use and saves it in `preferences.local.md` beside the installed `SKILL.md`:
@@ -131,7 +147,6 @@ No blanket all-host compatibility or benchmark result is claimed. Use the host's
 - [SKILL.md](SKILL.md): executable entry and stage boundaries.
 - [references/](references/): stage-specific rules, loaded when needed.
 - [scripts/chrome_ext.js](scripts/chrome_ext.js): optional extension-debugging helper.
-- [Design rationale](%E5%A4%96%E9%83%A8%E5%8F%82%E8%80%83/%E8%AE%BE%E8%AE%A1%E4%BE%9D%E6%8D%AE.md): why the current engineering choices were retained.
 
 ## License
 

@@ -1,4 +1,6 @@
 # Local installation preferences and authoring records are not release content.
+.DS_Store
 /preferences.local.md
 /CLARIFICATIONS.md
 /dist/
+/外部参考/
