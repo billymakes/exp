@@ -42,7 +42,7 @@ Review advice    For plan/code/fix: necessity, recommended rounds, and one reaso
 
 - Review configuration and execution are defined in [review.md](review.md#review-configuration).
 - Resolve any applicable setup choices missed at [guided entry](../SKILL.md#entry) before handing off.
-- If an answer or confirmation is still required, invoke the native choice control in the same turn as the card when available. Follow the [choice rules](../SKILL.md#execution-rules) for waiting and fallback.
+- If an answer or confirmation is still required, deliver the choices with the card under the [choice rules](../SKILL.md#execution-rules).
 - Once the requirements and applicable settings are settled, offer [closing options](../SKILL.md#closing-options) in ordinary mode or continue in `nh`.
 
 ## Boundaries

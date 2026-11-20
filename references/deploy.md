@@ -19,4 +19,4 @@ Publish the confirmed version to its target environment and verify that intended
 ## Completion criteria
 
 - Every component in scope corresponds to the final version, intended users can use it, and necessary live acceptance has verifiable evidence. Pending approval, partial release or incomplete required acceptance remains unfinished.
-- Report environment, scope, live version/distribution state, evidence and remaining issues. Both ordinary closure and final nh closure offer applicable [next steps](../SKILL.md#closing-options).
+- Report environment, scope, live version/distribution state, evidence and remaining issues. Follow [Closing options](../SKILL.md#closing-options).

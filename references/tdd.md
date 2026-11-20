@@ -20,6 +20,7 @@ Behavior changes go red, then green. Behavior-preserving work starts green and s
 - **Verification must actually run.** Supply real command output or execution evidence; “should pass” is not evidence.
 - Before editing `[DECISION:<id>]`, apply the [protected-decision rule](../SKILL.md#execution-rules) and record the basis in this stage's closure.
 - **Do not change requirements or acceptance criteria.** If acceptance itself is wrong, stop and return to clarify.
+- At handoff, follow [Closing options](../SKILL.md#closing-options) in ordinary mode. During `nh`, show the verification evidence and continue to the next authorized stage, or use the same closing rules at the end of the run.
 
 ## `/exp dev`: new behavior
 
@@ -31,7 +32,7 @@ Take one minimal vertical slice from the plan
 -> Run and confirm green
 -> Run the smallest sufficient verification for the slice and its impact
 -> Continue to the next slice
--> Once the plan is complete, run the project's existing overall regression entry, then close
+-> Once the plan is complete, run the project's existing overall regression entry, then hand off
 ```
 
 - Change one independently verifiable vertical slice at a time. Do not change several files first and only then discover whether the slice works. One dev invocation completes all remaining planned slices unless genuinely blocked; do not require a new user trigger per slice.
