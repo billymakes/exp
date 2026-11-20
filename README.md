@@ -16,13 +16,13 @@ A feature can work today while the project becomes harder to change tomorrow. Re
 
 Use your own words for what you want to build, fix or improve. exp identifies the appropriate existing stages; you do not have to classify the task or memorize commands. With only `/exp`, it invites you to describe the task in the main chat input.
 
-For an engineering task, unresolved settings are offered together in one form:
+Once exp can determine which settings apply, it offers the unresolved ones together in one form.
 
 - **How to work**: continue automatically after human clarification, or confirm each stage. Continuous progression is recommended when applicable and starts only after your selection.
 - **Independent review**: none, plan only, implementation only, or both. exp recommends; you decide. Review adds model work and token use. Small changes can proceed without it while retaining normal verification.
 - **Additional operations**: real-environment testing, deployment, both or neither. Their actual environments and external effects must be within the agreed scope.
 
-Then exp clarifies only the unresolved product decisions using clickable choices, grouping independent questions. It reuses what you have already said and selected. Requirement confirmation remains human; automatic progression does not remove important decisions or design direction/finalization.
+Exp asks a scope question first only if it changes the setup choices. Independent product questions can share the setup round. Exp uses clickable choices where supported and carries forward your answers. You still confirm requirements, make important product decisions and choose and finalize design direction.
 
 For ordinary development, continuous progression verifies the change and reconciles project documents. Deployment is included only when authorized and finishes with user-availability evidence. Real-environment testing is a verification activity within that work. Requests only for design, inspection, acceptance or an existing release retain their own scope rather than being forced through feature development.
 
