@@ -22,6 +22,18 @@ Behavior changes go red, then green. Behavior-preserving work starts green and s
 - **Do not change requirements or acceptance criteria.** If acceptance itself is wrong, stop and return to clarify.
 - At handoff, follow [Closing options](../SKILL.md#closing-options) in ordinary mode. During `nh`, show the verification evidence and continue to the next authorized stage, or use the same closing rules at the end of the run.
 
+## External worker delegation
+
+When the active `worker` backend for `dev` or `fix` is an external `<cli>`, load [cli_backend.md](cli_backend.md) for setup, dispatch and in-flight locking while keeping planning, human decisions and final acceptance in the main agent:
+
+- **Pre-dispatch checks (main agent)**: verify `[DECISION:<id>]` touchpoints first; in `fix`, establish objective red evidence before dispatching (never delegate speculative implementation edits without fault evidence); record baseline `git status --short` to distinguish pre-existing uncommitted user work.
+- **Worker boundary**: send the confirmed goal and acceptance criteria, located files, interfaces, constraints, red-to-green and post-green consolidation rules, and stop conditions via closed `stdin`.
+    - Allow `<cli>` to run red-to-green slices and post-green consolidation inside the workspace, while forbidding `git commit`, `git push`, `git reset`, `git checkout`, any edit under `doc/`, or guessing past a stop condition (require exiting with a blocker report instead).
+- **Independent acceptance (main agent)**: never treat the worker's summary as verification evidence.
+    - Inspect `git status --short` and `git diff` yourself (checking scope boundaries, zero `doc/` edits, code and test consolidation, and independent test oracles not copied from implementation output) and run the verification and regression commands yourself to confirm green.
+- **Interrupted or failed runs**: if the worker exits abnormally or fails acceptance, compare the working tree against the pre-dispatch `git status --short` baseline after confirming the worker process has exited; never run `git reset --hard` over user work or re-dispatch blindly over uninspected partial edits.
+    - Failed worker attempts count toward the same two-consecutive-failure limit in `fix` and require concrete feedback rather than open-ended retries.
+
 ## `/exp dev`: new behavior
 
 ```text

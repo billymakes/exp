@@ -1,0 +1,37 @@
+# External CLI backends
+
+Load this reference only when configuring, probing or invoking an external CLI backend for `dev`, `fix` or `review`.
+
+## Setup and CLI cache
+
+- **Persistence format**: store backend choices and probed CLI templates in `preferences.local.md` beside the installed `SKILL.md` under [Entry](../SKILL.md#entry)'s persistence and read-only rules:
+
+```markdown
+- Execution backends: worker=native|<cli>, reviewer=native|<cli>
+- CLI cache [<cli>]: version=<ver> | read-only=<cmd> | write=<cmd> | model-flag=<flag> | effort-flag=<flag> | worker-model=default|<val> | reviewer-model=default|<val>
+```
+
+- **First-run role choice**: when `- Execution backends:` is absent, ask once (combining with any first-use language question).
+    - Offer: all `native` (recommended), external CLI for `review` only, or external CLI for both `worker` and `review`.
+    - Selecting all `native` saves `worker=native, reviewer=native` and triggers no CLI scan or probe.
+- **CLI and model selection**: when an external role is chosen or requested, scan `PATH` for installed agent CLIs (such as `codex`, `claude`, `gemini`) to offer grounded choices.
+    - `worker` and `reviewer` may bind different CLIs through explicit user instruction or local edits.
+    - In the same selection round, recommend following `<cli>`'s own default model and effort (`default`, omitting model/effort flags) while allowing an optional pinned model or effort per role.
+- **One-time probe**: when a chosen `<cli>` lacks `- CLI cache [<cli>]:`, run `<cli> --version` and relevant `--help` once to derive minimal non-interactive `stdin` command templates (`read-only` and `write`, with `<workdir>` placeholder) and its model/effort flag syntax, then save the cache line.
+    - Reuse the cached template directly on subsequent runs without re-running `--help` or `--version`.
+    - If `<cli>` has no native read-only sandbox flag, record `read-only=unsupported (<write-free cmd>)` so [review.md](review.md#capability-and-authorization) enforces pre/post git-status verification.
+- **Per-run overrides vs saved defaults**: explicit task instructions (including per-run backend, model or reasoning effort) apply to this run only without modifying `preferences.local.md`; update saved defaults only on an explicit default-change request.
+- **Lazy self-heal on flag failure only**: re-run `--help` and update `CLI cache [<cli>]` only when an invocation fails due to an unknown flag or changed CLI command syntax, counting toward the stage's two-retry dispatch limit.
+    - For missing CLI binaries, login/auth prompts, quota exhaustion, unavailable pinned models, or host sandbox/network denials, do not re-probe or silently switch models or backends.
+    - Report the failure and offer switching to `native` for this run, retrying after environment repair, updating an invalid pinned model, or stopping.
+
+## Dispatch, progress and in-flight lock
+
+- **Closed `stdin`, zero workspace residue**: pass task or review packets via EOF-closed `stdin` (such as a shell heredoc `<<'EOF'` or an OS temporary file under `$TMPDIR`/`$TEMP` removed immediately on exit) so any unexpected interactive prompt receives EOF and exits instead of hanging.
+    - Never create `.codex-tasks/` or other scratch files inside the project or modify `.git/info/exclude`.
+- **Live streaming progress**: preserve `<cli>`'s `stderr`/`stdout` stream (do not silence with `2>/dev/null`) and invoke long runs through the host's native background/async command mechanism so the user can inspect live step logs in the host task panel.
+    - State the dispatched `<cli>`, stage and host task identifier in one line when starting; do not spam intermediate logs into chat.
+- **Single in-flight process lock**: allow at most one active external CLI dispatch at a time and retain its host task identifier in this conversation.
+    - A synchronous wait window returning while the task remains `running` is normal execution, not a timeout or failure: continue waiting on that same identifier without an arbitrary time limit as long as the process is alive and not stalled on an explicit auth/permission error.
+- **Terminate before retry or fallback**: never start a second CLI process while an earlier dispatch has not exited.
+    - Before retrying a failed or stalled run or switching to `native`, confirm the prior task has exited (or kill it and verify termination).

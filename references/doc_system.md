@@ -110,10 +110,10 @@ Every save starts here, in ordinary mode and nh. No code change, no new intent, 
 1. Write in the fixed layer order, reread and compare with the prior content. Even when no write is needed, provide full-examination conclusions; an intended write is not persistence.
     - **Completion criteria**: effective meaning across the full documents was evaluated, discovered distortion repaired, and merges preserve conditions/authorization/rejections while removing duplication. Approved retirement is complete; effective meaning has destinations and original overturned/dead rationale is archived. Report any unevaluated/unchecked scope instead of claiming completed purification.
     - **Purification evidence**: report before/after `wc -m` per document and counts of removals/merges/rewrites with the counting basis. For unchanged documents give section-by-section findings. These are supporting evidence, not substitutes for the criteria or a shrinkage target. Report them in conversation; do not create a persistent ledger.
-2. **Write the documents yourself.** The author of the changes understands their semantics. Do not give document rewriting to a subagent cold-reading only a diff; it is costly and encourages empty generalizations.
-3. **Finish this task's review subagents after persistence evidence exists.** Use only native review-agent identifiers actually returned for this task and retained in the conversation. Do not infer ownership from names, time or unrelated agent lists.
+2. **Write the documents yourself.** The author of the changes understands their semantics. Do not delegate document rewriting to a subagent or external CLI cold-reading only a diff; it is costly and encourages empty generalizations.
+3. **Finish this task's reviewers after persistence evidence exists.** Use only task-owned reviewer identifiers actually returned for this task and retained in the conversation. Do not infer ownership from names, time or unrelated agent lists.
     - Retrieve complete results from any still-running review before cleanup; follow [review.md](review.md) for unresolved status. Do not dispose of an active review to conceal missing results.
-    - If the host provides a native close/dispose capability, apply it only to the identified completed task-owned reviewers. Do not delete user conversations, unrelated agents or retained review evidence. Keep any durable report file.
+    - If the host provides a native close/dispose capability, apply it only to the identified completed native review subagents; for any task-owned external review CLI task, confirm it has exited. Do not delete user conversations, unrelated agents or retained review evidence. Keep any durable report file.
     - Report each cleanup result or unavailable capability. Uncertain ownership means do not clean it up. Cleanup failure does not invalidate an otherwise completed save.
 4. **Close and hand off**: report edited sections, completion/purification evidence, retirement outcomes (category counts for failed admission; concrete destinations for effective constraints now in code/tests), SOUL additions/merges/corrections and reviewer cleanup. With `nh deploy`, hand off to deploy before [final task completion](../SKILL.md#stage-map). Otherwise offer closing choices; ordinary save with a releasable version must offer deploy. Required unanswered choices follow the [execution rules](../SKILL.md#execution-rules).
 
@@ -121,7 +121,7 @@ Every save starts here, in ordinary mode and nh. No code change, no new intent, 
 
 - Save does not change product code. Report obsolete code and return it to dev/fix under verification.
 - State that a layer needs no write only after full purification establishes that. Do not invent updates for ceremony.
-- Save maintains documents and finishes task-owned review agents; it does not include git commit, push or deployment. Independent review reads its source under [review.md](review.md#source-view-and-dispatch), without an automatic publication prerequisite.
+- Save maintains documents and finishes task-owned reviewers; it does not include git commit, push or deployment. Independent review reads its source under [review.md](review.md#source-view-and-dispatch), without an automatic publication prerequisite.
 
 ## Templates
 

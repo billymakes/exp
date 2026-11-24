@@ -36,7 +36,7 @@ Individual stage commands remain available as shortcuts. See [Advanced usage](#a
 
 - **Consolidate code, tests and documents.** After behavior is verified, absorb changes into existing structure instead of accumulating parallel mechanisms. Save also removes duplication and outdated material from the project's durable documents.
 - **Preserve the reasons behind decisions.** Keep important intent and rejected alternatives that code, tests and git cannot cheaply recover. Do not hoard information that is already clear in those sources.
-- **Find meaningful blind spots when review is selected.** Use an independent subagent review with at most one round per target and three consequential findings. Local verification closes repairs; review is not an endless cleanup loop.
+- **Find meaningful blind spots when review is selected.** Use an independent review (via a native subagent or an optional local CLI) with at most one round per target and three consequential findings. Local verification closes repairs; review is not an endless cleanup loop.
 - **Keep the human in control.** Run one selected stage by default, or explicitly authorize continuation. Important requirements and product tradeoffs remain human decisions.
 - **Require observable evidence.** Develop changed behavior red-to-green, start behavior-preserving work from a green baseline, and repair bugs from real fault evidence.
 
@@ -66,20 +66,19 @@ npx skills update
 - For real-app screen references or existing design files, connect a UI reference or design MCP supported by your host (for example Mobbin or Figma).
 - On your first `/exp design` run with no optional companion installed, `exp` offers one non-blocking choice (continue with built-in or install) and saves it in `preferences.local.md` so it does not prompt again.
 
-## First run: choose your language
+## First run: local preferences
 
-On first use, exp asks which language to use and saves it in `preferences.local.md` beside the installed `SKILL.md`:
+On first use, exp asks which output language and execution backends to use and saves them in `preferences.local.md` beside the installed `SKILL.md`:
 
 ```markdown
 # Local preferences
 - Output language: English (en)
+- Execution backends: worker=native, reviewer=native
 ```
 
-- The default covers conversation output and headings/prose in the three managed project documents.
-- Skill source remains English. Filenames, commands, code identifiers, markers and verbatim quotations are preserved.
-- The setting is shared across projects using that installation. Later invocations read it without asking again.
-- You can explicitly change the default later. A temporary language request does not change it, and changing it does not automatically translate existing documents.
-- The local file is git-ignored and excluded from the release archive. Preserve it when updating your installation. A read-only installation cannot persist it; exp reports that limitation rather than claiming the choice was saved.
+- **Output language**: the default covers conversation output and headings/prose in the three managed project documents. Skill source remains English, while filenames, commands, code identifiers, markers and verbatim quotations are preserved. You can explicitly change the default later; a temporary language request does not change it, and changing it does not automatically translate existing documents.
+- **Execution backends**: on first use, exp asks once whether to keep execution and review `native` (recommended) or route `review` or both `worker` and `review` to an installed local agent CLI (such as `codex` or `claude`). When an external CLI is chosen, exp probes `--version` and `--help` once to cache the local command template (plus optional pinned model/effort) without adding questions to daily `/exp <task>` runs, while supporting per-run overrides in conversation or step-by-step handoffs.
+- **Scope and persistence**: these settings are shared across projects using that installation and reused without asking again. The local file is git-ignored and excluded from the release archive; preserve it when updating your installation. A read-only installation cannot persist it, and exp reports that limitation rather than claiming the choice was saved.
 
 ## Advanced usage
 
@@ -90,7 +89,7 @@ These commands are direct shortcuts to the same stages offered through the guide
 /exp plan                    Produce an implementation plan
 /exp dev                     Implement the plan with behavioral verification
 /exp fix                     Diagnose and repair an evidenced bug
-/exp review code             Ask a native subagent for an independent review
+/exp review code             Ask the configured review backend (native subagent or local CLI) for an independent review
 /exp uat                     Exercise the real environment as a user
 /exp save                    Reconcile and purify durable project documents
 ```
@@ -113,7 +112,7 @@ An ordinary command runs only its named stage and then offers next steps. For a 
 | clarify | Confirm requirements and review configuration |
 | design | Explore and finalize an independent UI/UX prototype |
 | plan | Resolve implementation uncertainty |
-| review | Review plan, code or fix using a native subagent |
+| review | Review plan, code or fix using the configured review backend (native subagent or local CLI) |
 | dev | Implement behavior with TDD |
 | fix | Repair a root cause from real failure evidence |
 | uat | Real-environment acceptance or bug reproduction |
@@ -135,7 +134,8 @@ Existing projects governed by the private `exp_pvt` edition (previously also nam
 ## Capabilities and boundaries
 
 - Core stages need a host that can read project files, edit where authorized, run verification commands and ask the user questions.
-- Independent review additionally requires native subagents with separate contexts and access to the relevant workspace. It is read-only and does not require committing or pushing code. If unavailable, a requested/configured review is reported incomplete; main-agent self-review is not a substitute. Review targets configured by the user for zero rounds do not require a reviewer.
+- Optional external CLI backends use a user-installed local CLI via `stdin` without bundled wrapper scripts or workspace task ledgers. Planning, `git diff`/test verification and `save` remain in the main host agent.
+- Independent review defaults to native subagents or the user-selected read-only local CLI with separate context and access to the relevant workspace. It is read-only and does not require committing or pushing code. If unavailable, a requested/configured review is reported incomplete; main-agent self-review is not a substitute. Review targets configured by the user for zero rounds do not require a reviewer.
 - Simulated UAT additionally needs authorized interaction tools for the actual product surface. A mock or a unit test does not count as real-environment acceptance.
 - `scripts/chrome_ext.js` is optional and limited to macOS Google Chrome with the stated prerequisites. Use it only when the host permits that channel. It does not grant permissions or bypass sandboxing.
 - Deployment requires an explicitly authorized target and scope, and finishes only when intended users can access the confirmed version.

@@ -1,6 +1,6 @@
-# `/exp review`: independent subagent review
+# `/exp review`: independent review
 
-Prepare a source view matching the current work, dispatch review to a native subagent, and retrieve a verifiable conclusion. Review only; do not modify the product.
+Prepare a source view matching the current work, dispatch review to the configured review backend (a host-native subagent or a user-configured external read-only CLI), and retrieve a verifiable conclusion. Review only; do not modify the product.
 
 **The reviewer's job is to discover blind spots outside the author's framing and clearly better overall approaches, not to make the implementation more exhaustive.**
 
@@ -37,14 +37,14 @@ This section defines the material supplied to the reviewer.
 
 ### Contents and order
 
-- **Opening**: identify this task, what was reviewed before, and the current target. Review uses authorized host-native subagents; a prior author's personal disclosure permission is not transferable to another user.
+- **Opening**: identify this task, what was reviewed before, and the current target. Review uses an authorized host-native subagent or the user's explicitly configured external read-only CLI; a prior author's personal disclosure permission is not transferable to another user.
 - **Reviewer role**: include the bold role statement at the top of this file in every packet. Otherwise a reviewer may optimize for suggestion count, turning optional details into patches.
 - **Self-contained task and criteria**: include the task and paths, and the intent-alignment criteria below. Do not rely on the reviewer's conversation history.
     - The **user's actual words**, copied individually rather than paraphrased. A paraphrase can already encode the author's mistaken interpretation.
     - SOUL **non-goals** and the complete **confirmed preferences** (`[CONFIRMED]`). If the file is absent, use sourced corresponding constraints from the conversation/material. Mark gaps unknown; missing constraints do not mean no constraints.
     - Relevant design agreements and final prototype coordinates; distinguish intended design from implemented behavior.
     - What this task actually produced: affected files and capabilities.
-- **Source coordinates, not pasted code**: give the actual repository/worktree root, relevant paths, current diff/commit coordinates where applicable, task and review focus. They are starting points, not reading limits. The subagent reads the actual workspace with its available read tools. Include requirements, plans, verification conclusions and user quotations in the packet; do not paste a large diff into it.
+- **Source coordinates, not pasted code**: give the actual repository/worktree root, relevant paths, current diff/commit coordinates where applicable, task and review focus. They are starting points, not reading limits. The reviewer reads the actual workspace with its available read tools. Include requirements, plans, verification conclusions and user quotations in the packet; do not paste a large diff into it.
 - **Verbatim source anchor is mandatory.** Include an instruction such as:
 
 > Return lines `<N>` through `<M>` of `<file>` exactly, without changing a character. Resolve the file from the specified repository/worktree root.
@@ -99,14 +99,15 @@ Residual risks: pass gates 2 and 3 but are below the blind-spot threshold; omit 
 - **At most three findings; fewer is better than padding.** If none qualify, return PASS. If more than three qualify, take the three with greatest consequences. Optional filler creates unnecessary patches. Do not accept conclusions without evidence.
 - **BLOCK requires a finding that makes the delivered artifact wrong and requires rework.** Explain that concrete rework. Merely improvable robustness or incomplete verification is PASS with residual risk. A better-approach finding alone does not constitute BLOCK.
 
-## Transport: subagent dispatch, waiting and verification
+## Transport: reviewer dispatch, waiting and verification
 
 ### Capability and authorization
 
-- Use the host's actual native subagent interface; discover and follow its schema rather than requiring a particular provider, model or tool name. Start the reviewer in a fresh context without inherited author-conversation history; supply the self-contained review packet and access to the relevant workspace. Do not give it the author's implementation reasoning as its starting premise. A separate context can use the host's configured model; it is not a claim of independent model architecture.
+- When `reviewer=native` (default), use the host's actual native subagent interface; discover and follow its schema rather than requiring a particular provider, model or tool name. Start the reviewer in a fresh context without inherited author-conversation history; supply the self-contained review packet and access to the relevant workspace. Do not give it the author's implementation reasoning as its starting premise. A separate context can use the host's configured model; it is not a claim of independent model architecture.
+- When `reviewer=<cli>`, load [cli_backend.md](cli_backend.md) and dispatch the self-contained review packet via closed `stdin` in a fresh context with workspace read access. Prefer `<cli>`'s native read-only sandbox flag; if `<cli>` has none, state the strict read-only and no-git-write rule in the packet, capture `git status --porcelain` and `git diff` before dispatch, and verify zero workspace modifications afterward (any file mutation invalidates the review and must be reported as a violation).
 - The reviewer is **read-only**: inspect source, tests, documents and evidence; return a report. Do not edit files, commit, push, deploy or expand permissions. Use a native read-only capability when available and state the read-only task explicitly.
-- Respect host permissions and task-specific data limits. Exclude credentials, secrets and unrelated private files. Do not add an external service or invent standing disclosure authorization.
-- If native subagents, necessary context isolation or source access are unavailable, report review not completed. Do not substitute main-agent self-review, a different service or a silent skip. A user-confirmed zero-round configuration does not require this capability.
+- Respect host permissions and task-specific data limits. User selection of `<cli>` authorizes only that CLI for this review packet and workspace; exclude credentials, secrets and unrelated private files. Do not add an external service or invent standing disclosure authorization.
+- If the configured review backend, necessary context isolation or source access is unavailable, report review not completed (offering the failure options in [cli_backend.md](cli_backend.md#setup-and-cli-cache) when external). Do not substitute main-agent self-review, silently switch backends or silently skip. A user-confirmed zero-round configuration does not require this capability.
 
 ### Source view and dispatch
 
@@ -118,6 +119,7 @@ Residual risks: pass gates 2 and 3 but are below the blind-spot threshold; omit 
 ### Waiting and failures
 
 - Continue using the host's native wait/status mechanism until the reviewer completes or reports a real failure/limit. Do not ask the user to watch the child or tell you when it finishes. Waiting alone is not a new review round or a reason to dispatch again.
+    - External CLI dispatches follow [cli_backend.md](cli_backend.md#dispatch-progress-and-in-flight-lock) for the single in-flight `TaskId` lock, continuing to wait while `running` and confirming process exit before any retry, within the same two-retry limit across this task.
 - If the host times out or loses status, attempt supported status recovery for the same identifier. If recovery cannot establish completion, report the unfinished review and the known identifier. Offer continuing that review, explicitly recording a user-decided skip, or stopping. Do not manufacture a PASS from a partial response.
 - Retry dispatch only when the host establishes it never started or reports a correctable connection/authorization failure. Preserve the original packet and target; at most two dispatch retries across this task, including narrowed parts. Explain the correctable cause before retrying. Do not use a new identifier to conceal an already-running dispatch.
 - If material is too large, narrow scope into parts without reducing depth. Wait for the in-flight part to finish before sending another. Dispatch retries do not reset review counts. Exhausted retries or capability denials are reported, not bypassed.
@@ -127,5 +129,5 @@ Residual risks: pass gates 2 and 3 but are below the blind-spot threshold; omit 
 - Retrieve the complete final report, not progress or a summary. Keep the original conclusion and findings in this conversation. If the host also provides a report file, verify it agrees with the returned report; disagreement is a delivery error. A failed optional file copy must be reported without losing the complete conversational report.
 - **Compare the returned anchor character for character with the specified source.** A mismatch makes the review invalid. Retry once in a fresh reviewer context; if it still mismatches, report the capability/source error and accept no conclusion. This source-verification retry is not a second closure review.
 - Claim completion only when the final report is complete, the source anchor matches, the independent view and three intent-alignment checks are present, and findings/conclusion follow the contract. Confirm the report covers the task's source version, not unrelated or subsequently changed files.
-- At closure, report the actual host-returned review-agent identifiers for task-owned cleanup during save. Do not invent a Web conversation URL or request identifier.
+- At closure, report the actual task-owned reviewer identifiers for task-owned cleanup during save. Do not invent a Web conversation URL or request identifier.
 - If any completion requirement fails, report review not completed and its known identifier. Do not hide the gap with another uncounted review.
