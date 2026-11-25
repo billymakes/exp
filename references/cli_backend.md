@@ -12,11 +12,11 @@ Load this reference only when configuring, probing or invoking an external CLI b
 ```
 
 - **First-run role choice**: when `- Execution backends:` is absent, ask once (combining with any first-use language question).
-    - Offer: all `native` (recommended), external CLI for `review` only, or external CLI for both `worker` and `review`.
+    - Offer: all `native` (recommended), external CLI for `worker` only, external CLI for `review` only, or external CLI for both `worker` and `review`.
     - Selecting all `native` saves `worker=native, reviewer=native` and triggers no CLI scan or probe.
-- **CLI and model selection**: when an external role is chosen or requested, scan `PATH` for installed agent CLIs (such as `codex`, `claude`, `gemini`) to offer grounded choices.
+- **CLI and model selection**: when an external role is chosen or requested, scan `PATH` for installed agent CLIs (such as `codex`, `opencode`, `claude`, `gemini`) to offer grounded choices.
     - `worker` and `reviewer` may bind different CLIs through explicit user instruction or local edits.
-    - In the same selection round, recommend following `<cli>`'s own default model and effort (`default`, omitting model/effort flags) while allowing an optional pinned model or effort per role.
+    - In the same selection round, recommend following `<cli>`'s own default model and effort (`default`, omitting model/effort flags) while allowing an optional pinned model or effort per role. Because `worker` prioritizes bounded-scope throughput while `reviewer` requires independent reasoning depth, avoid pinning a low-reasoning fast model for `reviewer` (bind different CLIs or pinned models per role when needed).
 - **One-time probe**: when a chosen `<cli>` lacks `- CLI cache [<cli>]:`, run `<cli> --version` and relevant `--help` once to derive minimal non-interactive `stdin` command templates (`read-only` and `write`, with `<workdir>` placeholder) and its model/effort flag syntax, then save the cache line.
     - Reuse the cached template directly on subsequent runs without re-running `--help` or `--version`.
     - If `<cli>` has no native read-only sandbox flag, record `read-only=unsupported (<write-free cmd>)` so [review.md](review.md#capability-and-authorization) enforces pre/post git-status verification.
@@ -33,5 +33,6 @@ Load this reference only when configuring, probing or invoking an external CLI b
     - State the dispatched `<cli>`, stage and host task identifier in one line when starting; do not spam intermediate logs into chat.
 - **Single in-flight process lock**: allow at most one active external CLI dispatch at a time and retain its host task identifier in this conversation.
     - A synchronous wait window returning while the task remains `running` is normal execution, not a timeout or failure: continue waiting on that same identifier without an arbitrary time limit as long as the process is alive and not stalled on an explicit auth/permission error.
+    - If consecutive checks show no new output and no workspace progress, or logs loop on the same error without advancing, treat the task as stalled and terminate it before reporting blocked; prefer longer async wait and check intervals over frequent short polling that repeatedly reloads main-conversation context.
 - **Terminate before retry or fallback**: never start a second CLI process while an earlier dispatch has not exited.
     - Before retrying a failed or stalled run or switching to `native`, confirm the prior task has exited (or kill it and verify termination).

@@ -26,13 +26,18 @@ Behavior changes go red, then green. Behavior-preserving work starts green and s
 
 When the active `worker` backend for `dev` or `fix` is an external `<cli>`, load [cli_backend.md](cli_backend.md) for setup, dispatch and in-flight locking while keeping planning, human decisions and final acceptance in the main agent:
 
-- **Pre-dispatch checks (main agent)**: verify `[DECISION:<id>]` touchpoints first; in `fix`, establish objective red evidence before dispatching (never delegate speculative implementation edits without fault evidence); record baseline `git status --short` to distinguish pre-existing uncommitted user work.
-- **Worker boundary**: send the confirmed goal and acceptance criteria, located files, interfaces, constraints, red-to-green and post-green consolidation rules, and stop conditions via closed `stdin`.
-    - Allow `<cli>` to run red-to-green slices and post-green consolidation inside the workspace, while forbidding `git commit`, `git push`, `git reset`, `git checkout`, any edit under `doc/`, or guessing past a stop condition (require exiting with a blocker report instead).
+- **Pre-dispatch checks (main agent)**: verify `[DECISION:<id>]` touchpoints and resolve open design forks (decision-zero) so the worker does not guess architectural choices.
+    - In `fix`, establish objective red evidence and a grounded root cause before delegating implementation edits (keep unclear root-cause investigation in `native`).
+    - When a task introduces high-decision-density interfaces or multi-module patterns, or uses a lighter/faster external worker, the main agent may first write the core interface, key red contract tests or a first vertical exemplar in the workspace and mark them read-only before delegating green and rollout work to `<cli>`.
+    - Capture the pre-dispatch working-tree baseline (`git status --porcelain` plus a `git diff HEAD` summary or snapshot for already-dirty target or protected files) so pre-existing uncommitted user work is cleanly separated from worker edits.
+- **Worker boundary**: send the confirmed goal and acceptance criteria, allowed write scope, protected read-only paths (such as pre-authored contract tests, core interfaces or untouched `[DECISION:<id>]` files), constraints, red-to-green rules and stop conditions via closed `stdin`.
+    - Forbid `git commit`, `git push`, `git reset`, `git checkout`, any edit under `doc/`, deleting or refactoring existing code/tests outside the task boundary (leave cross-file consolidation to main-agent acceptance or `native`), cheating to green (weakening assertions, skipping tests, or adding `any`, `@ts-ignore` or empty `catch`), or guessing past a stop condition (require exiting with a blocker report instead).
+    - Require a concise structured receipt on exit: modified files, assumptions and deviations (any contract gaps filled or workarounds taken), verification commands run and results, and the concrete blocker if stopped.
 - **Independent acceptance (main agent)**: never treat the worker's summary as verification evidence.
-    - Inspect `git status --short` and `git diff` yourself (checking scope boundaries, zero `doc/` edits, code and test consolidation, and independent test oracles not copied from implementation output) and run the verification and regression commands yourself to confirm green.
-- **Interrupted or failed runs**: if the worker exits abnormally or fails acceptance, compare the working tree against the pre-dispatch `git status --short` baseline after confirming the worker process has exited; never run `git reset --hard` over user work or re-dispatch blindly over uninspected partial edits.
-    - Failed worker attempts count toward the same two-consecutive-failure limit in `fix` and require concrete feedback rather than open-ended retries.
+    - Run a mechanical scope check (`git diff --name-only` against allowed and protected paths) first: reject immediately on any out-of-scope edit or tampered contract test.
+    - Then review the assumptions/deviations receipt, inspect `git diff` against the pre-dispatch baseline (checking independent test oracles and cleanliness), and run the verification and regression commands yourself to confirm green.
+- **Interrupted or failed runs**: after confirming the worker process has exited, compare the working tree against the pre-dispatch baseline before acting; strip or revert only this worker's changes before retrying or falling back—never run `git reset --hard` over pre-existing user work and never stack patches onto a dirty partial edit.
+    - Apply a unified circuit-breaker to both `dev` and `fix`: allow at most 1 clean re-dispatch with explicit missing constraints; if a second attempt still fails acceptance or violates scope, stop external delegation, revert the worker's dirty edits, and either take over in `native` or report the blocker (still counting toward `fix`'s two-consecutive-failure limit).
 
 ## `/exp dev`: new behavior
 
