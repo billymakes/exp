@@ -52,7 +52,7 @@ The package consists of plain instructions, references and one optional macOS Ch
 
 ### Optional design companions
 
-`/exp design` works out of the box with zero external dependencies. If you want live browser element iteration, multi-model canvases or real-app UI references, install optional third-party skills or MCP plugins in your coding agent's standard skills/plugins directory **beside `exp`** (never inside `exp/`), so each host discovers them natively and updates stay independent:
+UI/UX prototyping inside `/exp clarify` works out of the box with zero external dependencies. If you want live browser element iteration, multi-model canvases or real-app UI references, install optional third-party skills or MCP plugins in your coding agent's standard skills/plugins directory **beside `exp`** (never inside `exp/`), so each host discovers them natively and updates stay independent:
 
 ```bash
 # Cross-platform one-line installs (Agent Skills CLI; or use your host's plugin/skill manager)
@@ -64,7 +64,7 @@ npx skills update
 ```
 
 - For real-app screen references or existing design files, connect a UI reference or design MCP supported by your host (for example Mobbin or Figma).
-- On your first `/exp design` run with no optional companion installed, `exp` offers one non-blocking choice (continue with built-in or install) and saves it in `preferences.local.md` so it does not prompt again.
+- On your first UI prototyping run inside `/exp clarify` with no optional companion installed, `exp` offers one non-blocking choice (continue with built-in or install) and saves it in `preferences.local.md` so it does not prompt again.
 
 ## First run: local preferences
 
@@ -103,14 +103,13 @@ An ordinary command runs only its named stage and then offers next steps. For a 
 /exp plan nh uat deploy      Also deploy and verify user availability
 ```
 
-`nh` supports clarify, plan, dev, fix, uat and review as entry stages. It does not bypass requirement confirmation or real permission boundaries. Design remains an explicitly selected, interactive stage.
+`nh` supports clarify, plan, dev, fix, uat and review as entry stages. Clarification (including visible samples and on-demand UI/UX prototyping) always includes human confirmation before `nh` continues autonomously; design-only requests stop after finalization. It does not bypass requirement confirmation or real permission boundaries.
 
 | Stage | Purpose |
 | --- | --- |
 | init | Establish the three-document system |
 | migrate | Move an old exp system to the current standard without deleting retired files |
-| clarify | Confirm requirements and review configuration |
-| design | Explore and finalize an independent UI/UX prototype |
+| clarify | Confirm requirements, visible output samples or UI/UX prototypes, and review configuration |
 | plan | Resolve implementation uncertainty |
 | review | Review plan, code or fix using the configured review backend (native subagent or local CLI) |
 | dev | Implement behavior with TDD |

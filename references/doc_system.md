@@ -1,6 +1,6 @@
 # Three-document loop: init and save
 
-Init/save share the definitions below. Init reads only the sections it needs. Save must read Document definitions, Field conventions and every save section; reading only persistence or the changed section is insufficient. Design finalization reads definitions, conventions and the SOUL template; read retirement rules as well when retiring old rationale, without starting a full save.
+Init/save share the definitions below. Init reads only the sections it needs. Save must read Document definitions, Field conventions and every save section; reading only persistence or the changed section is insufficient. UI design finalization inside `clarify` reads definitions, conventions and the SOUL template; read retirement rules as well when retiring old rationale, without starting a full save.
 
 ## Document definitions
 
@@ -32,7 +32,7 @@ Responsibilities are defined in [SKILL.md](../SKILL.md#three-documents). This re
     - Keep design agreements together: applicable surfaces, system name/identity, project-relative resources, confirmed visual/interaction preferences, consequential tradeoffs/rejections and final prototype entry. Do not freeze machine-specific absolute paths as cross-machine constraints or duplicate agreements in preferences/general decisions.
     - Exact colors, spacing, fonts and components belong in the prototype/tokens/source, not a copied SOUL inventory. Confirmed but unimplemented design is intent, not an implemented SPEC feature.
     - After explicit design finalization, read all of SOUL and merge confirmed design agreements in place. Retire overturned rationale as below, then reread and report. Do not modify unrelated intent or SPEC/ARCHITECTURE. Save still purifies all three documents.
-    - If SOUL is absent, design may create only a project title and confirmed design agreements. Do not create SPEC/ARCHITECTURE to fill the system. Respect a task-specific writing prohibition and report memory unsaved.
+    - If SOUL is absent, UI design finalization inside `clarify` may create only a project title and confirmed design agreements. Do not create SPEC/ARCHITECTURE to fill the system. Respect a task-specific writing prohibition and report memory unsaved.
     - UAT criteria express what to check and what passes. Put user requirements that can be checked this way here rather than duplicating them in preferences.
     - Mark direct preferences `[CONFIRMED]` and inferred ones `[INFERRED]`. Inferences cannot justify irreversible decisions. An agent's lesson from its own error is not a user preference.
     - Rejected alternatives carry intent: explain the obvious rejected approach and what it would cause so the next agent does not suggest it again. Merge repeated cases using the entry-shape rules.

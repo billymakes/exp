@@ -7,7 +7,7 @@ disable-model-invocation: true
 
 # exp
 
-Eleven existing stages. The user controls the task and execution scope. Task descriptions use the guided entry below; an ordinary explicit stage command runs one stage. Explicit `nh` continues through save; `nh deploy` then deploys and verifies availability to users. Human participation follows the execution rules below.
+Ten existing stages. The user controls the task and execution scope. Task descriptions use the guided entry below; an ordinary explicit stage command runs one stage. Explicit `nh` continues through save; `nh deploy` then deploys and verifies availability to users. Human participation follows the execution rules below.
 
 ## Entry
 
@@ -29,7 +29,7 @@ Use one native multi-question form for independent questions, including eligible
 - **Additional operations**: when both operations apply and are undecided, offer neither / real-environment UAT / deploy / both. If only one operation remains open, ask about that operation. Keep UAT and deployment independently authorized and reuse an explicit publication request. Continuous mode adds the selected modifiers only to a supported `nh` entry. Step-by-step mode retains the authorization for the relevant later stages without automatically advancing or constructing invalid modifiers.
     - Ordinary development normally ends after verification and save; authorized deployment also requires verified user availability. UAT is a verification activity, not a competing default endpoint. A task solely for acceptance/reproduction may end at UAT. Resolve missing environments and external-effect scope when they affect the action; do not reconfirm known authorization or treat a checkbox as unlimited permission.
 - **Human clarification**: use the main chat input for the initial request and follow [clarify.md](references/clarify.md) for product decisions and the requirement card. Selecting continuous progression still requires human clarification or requirement confirmation.
-- **Continue from reality**: after required human decisions, use the actual next unfinished stage in the selected mode. Design direction, feedback, finalization and handoff still follow [design.md](references/design.md); never synthesize unsupported `design nh` or add design without selection. Reuse completed work and verification. The setup form grants no extra writes, stages, review rounds or permission beyond the existing rules.
+- **Continue from reality**: after required human decisions, use the actual next unfinished stage in the selected mode. When a task involves UI/UX design, direction, feedback, prototype finalization and SOUL design memory still follow [design.md](references/design.md) inside `clarify`; only after human confirmation does `nh` continue to `plan` and later stages, while a design-only request stops after finalization. Reuse completed work and verification. The setup form grants no extra writes, stages, review rounds or permission beyond the existing rules.
 - **Setup wording**: only the three entry settings use short, localized `Question | purpose` titles and single-line `Label, concise explanation (Recommended)<padding>|stage → stage` options. Keep explanations before the separator and reserve parentheses in the prose for the recommendation marker. Use the usual clarification format for product questions.
     - **Setup alignment**: align `|` within each question with spacing that the host preserves, without shortening meaning or relying on newlines. In the tested CJK widget, U+3000 full-width spaces preserved padding, and the recommendation row needed an extra U+2002 en space to compensate for punctuation width. Rendered width matters more than character count; other fonts/languages may differ. Do not create a calibration workflow, script or execution prerequisite for alignment, or claim a layout was verified when it was not.
     - **Flow previews**: show only the applicable path and selected reviews, UAT and deployment. Merge the fragments after selection. Execution follows the stage rules for reuse, branching, retries, repair, authorized skips and completion. Label `clarify` and `dev` as `clarify(learn)` and `dev(TDD)` when they are on the path. When an external `<cli>` is active for a stage on that path, include it in the label (`dev(<cli>·TDD)`, `fix(<cli>)`, `review(<cli>)`), keeping `dev(TDD)`, `fix` and `review` when `native`. These labels describe task-scoped understanding throughout the work and the existing development method.
@@ -54,13 +54,13 @@ Before running a stage, read `preferences.local.md` beside this installed `SKILL
 - **An ordinary command stops after its stage.** Use a pre-action card and a closing card:
     - **Pre-action card**: combine this stage's file changes, disclosures not yet authorized, content removals, and known ambiguities or boundary decisions in one card. Do not ask again for actions already authorized.
     - **Closing card**: summarize outputs and offer the applicable, unfinished next steps from the closing table.
-    - Consolidate routine authorization in the pre-action card. Clarification follows [clarify.md](references/clarify.md); design direction, feedback and finalization follow [design.md](references/design.md). Do not collapse creative decisions into one initial approval.
+    - Consolidate routine authorization in the pre-action card. Clarification—including visible samples for subjective outputs and on-demand UI/UX prototyping under [design.md](references/design.md)—follows [clarify.md](references/clarify.md). Do not collapse creative decisions into one initial approval.
 - **During nh, continue autonomously within the authorized scope.** Make technical decisions, modify, verify, resolve review findings and save; with `deploy`, also deploy and verify availability. Show each stage's required output before handing off to the next. Do not ask for permission stage by stage or use the ordinary mode's two cards. nh removes repeated confirmation, not required outputs; see [plan handoff](references/plan.md#stage-handoff).
     - Review uses the configured review backend (host-native subagent or user-configured external read-only CLI) and existing permissions, following [review.md](references/review.md). Do not invent standing permission to disclose material to an additional service.
     - With `nh uat`, simulated UAT (screen/browser focus and external effects in real accounts) is authorized for this run and can supersede earlier project SOUL prohibitions on UAT effects. When offering this option, identify the prohibitions it would supersede; when the user enters it directly, echo the same scope before continuing, without another confirmation. This task's explicit limits, real platform denials and credential-entry boundaries remain in force.
     - Agree the [review configuration](references/review.md#review-configuration) with the clarification requirement card. If this conversation has no configuration (entry bypasses clarify), show a review recommendation card before starting nh; combine it with any UAT scope notice. The user decides once; do not pause again for review configuration.
     - Pause for a human only when an important decision cannot be resolved from existing authorization and facts. After the decision, continue in the same mode unless the user chooses to stop or switch to manual execution.
-- **Clarify always includes the human.** Obtain the user's clarification answers or confirmation of the requirement card. Do not reconfirm settled answers. If nothing needs clarification, show the card for confirmation. `clarify nh` only preselects subsequent execution. Use the [requirement-card handoff](references/clarify.md#output-requirement-card) on initial or resumed clarification.
+- **Clarify always includes the human.** Obtain the user's clarification answers and confirmation of any visible samples, UI/UX prototype and the requirement card needed to settle what the end-user will see and feel. Do not reconfirm settled answers. If nothing needs clarification, show the card for confirmation. `clarify nh` only preselects subsequent execution after human confirmation. Use the [requirement-card handoff](references/clarify.md#output-requirement-card) on initial or resumed clarification.
 - **Deployment authorization**: `/exp deploy`, `nh deploy`, or an explicit request to publish authorizes the deployment in scope. Reuse the confirmed environment and scope (for example, production frontend/backend or a browser extension). Ask only for missing information that would change the deployment action; do not ask again for existing authorization.
 - **Options are reminders, not authorization.** Put the recommended option first, label it recommended, and always include a stop option. Execute only after the user selects.
     - **A handoff that asks for a choice is complete once the choices are answerable.** Invoke the native choice control in that turn (for example, `AskUserQuestion` or `request_user_input_async`). If the current context lacks it, use an existing user-facing context that can deliver it in the same handoff.
@@ -71,7 +71,7 @@ Before running a stage, read `preferences.local.md` beside this installed `SKILL
     - **Choices outside setup**: lead with the user's action, with the actual stage command and scope as supporting information. The two participation modes use the same applicable engineering path; their difference is whether ordinary stage boundaries wait for the user. Name the actual endpoint and keep UAT/deployment authorization explicit.
 - **Decision boundaries**: ask the user about product tradeoffs, irreversible actions, external publication, overturning confirmed preferences or content deletion only when they are not already authorized and cannot be resolved from existing decisions. Code replacement, merging, and documentation deduplication that preserve effective meaning within the authorized scope do not require repeated deletion approval. Resolve other technical choices yourself.
 - **Missing required inputs**: briefly state what is missing, put the stage that supplies it first in the options, and stop. Do not manufacture the prerequisite or force the requested stage to run. For example, save without a three-document system or review code without changes may lack required input.
-- **Read for the task**: before `clarify`, `design`, `plan`, `dev`, `fix`, `uat`, `review` or `deploy`, read the relevant parts of the three documents (including SOUL design agreements), then inspect the necessary code. Follow the task's scope; do not read the entire repository indiscriminately.
+- **Read for the task**: before `clarify`, `plan`, `dev`, `fix`, `uat`, `review` or `deploy`, read the relevant parts of the three documents (including SOUL design agreements), then inspect the necessary code. Follow the task's scope; do not read the entire repository indiscriminately.
     - Missing documents do not by themselves block these stages. Use the available material; do not require init first.
     - Code is authoritative when documents disagree with it. Continue from code reality; document corrections belong to save.
 - **No separate task state**: do not create machine ledgers, takeover markers or progress snapshots. Project facts come from code, git and the three documents. Keep authorization, stage outputs, review counts and task-owned worker/reviewer identifiers in this conversation. If context is insufficient to recover them, state the gap; do not guess or promise automatic recovery after the process exits. Installation-level preferences in `preferences.local.md` are user settings, not project/task state.
@@ -82,14 +82,13 @@ Before running a stage, read `preferences.local.md` beside this installed `SKILL
 
 ## Command table
 
-On entering a stage, **read only its reference below** (plus [cli_backend.md](references/cli_backend.md) when an external CLI backend is active for `dev`, `fix` or `review`). During nh, load each reference when that stage is reached; do not preload the others.
+On entering a stage, **read only its reference below** (plus [design.md](references/design.md) when `clarify` involves UI/UX prototyping, and [cli_backend.md](references/cli_backend.md) when an external CLI backend is active for `dev`, `fix` or `review`). During nh, load each reference when that stage is reached; do not preload the others.
 
 | Command | Stage | Reads | Writes | Reference |
 | --- | --- | --- | --- | --- |
 | `/exp init` | Establish the three documents | Code, git | Three documents | [doc_system.md](references/doc_system.md) |
 | `/exp migrate` | Migrate an old exp system | Existing `doc/` | Three documents and `doc/arxive/` | [migrate.md](references/migrate.md) |
-| `/exp clarify` | Clarify requirements | Conversation, code, SOUL | None; requirement card in conversation | [clarify.md](references/clarify.md) |
-| `/exp design` | Clarify UX, explore directions, iterate a high-fidelity prototype | Task, current UI, SOUL, selected design system | Independent prototype; confirmed SOUL design agreements | [design.md](references/design.md) |
+| `/exp clarify` | Clarify requirements and expected user-visible output/UI | Conversation, code, SOUL (plus live UI/design system when UI prototyping applies) | None for text/sample clarification; independent prototype under `design/<topic>/` and confirmed SOUL design agreements when UI prototyping applies; requirement card in conversation | [clarify.md](references/clarify.md) (loads [design.md](references/design.md) on demand for UI/UX) |
 | `/exp plan` | Plan implementation | Confirmed requirements/design, code, ARCHITECTURE | None; plan in conversation | [plan.md](references/plan.md) |
 | `/exp review` | Independent review | Plan/diff/failure and repair evidence | No product changes; review report in conversation | [review.md](references/review.md) |
 | `/exp dev` | TDD implementation | Plan, contracts | Product code and tests | [tdd.md](references/tdd.md) |
@@ -105,8 +104,7 @@ Need the three documents?          Migrating an old exp system?
          init                               migrate
            +-----------------+----------------+
                              v
-                          clarify       requirements -> confirmed card
-                             +----> design (optional) -> confirmed prototype
+                          clarify       requirements & expected output/UI -> confirmed card (and prototype if UI)
                              v
                             plan        requirement card -> implementation plan
                              v
@@ -126,7 +124,7 @@ Need the three documents?          Migrating an old exp system?
 - In ordinary mode, the closing options determine the next stage. Deploy can run independently using an existing verified version; it does not require completing the preceding stages first. nh runs the remaining path from its chosen entry, through save and, with `deploy`, through verified deployment. If all three documents are absent, skip document synchronization under the completion criteria; do not auto-init.
 - Run UAT during nh only with the `uat` modifier. [review.md](references/review.md) is the sole authority for review policy.
     - After completed clarification, `/exp plan nh` continues the work. After fix, `/exp review fix nh` continues without repeating completed stages.
-    - Design is explicitly user-selected; do not insert it into nh. It includes human selection and finalization, then returns next-stage choices.
+    - UI/UX prototyping runs inside `clarify` on demand under [design.md](references/design.md) with human direction selection and finalization; a design-only task stops after finalization instead of forcing `plan` or `dev`.
 - Route review findings to plan or dev/fix, repair them, then follow the review configuration. Failed UAT or a successful bug reproduction goes to fix. Any subsequent dev/fix change (including review-driven changes) invalidates affected UAT results; with `uat`, rerun those checks before further review or closure. Changes to requirements or acceptance criteria return to human clarification.
 - Identify criteria that can be checked only after release. With `deploy`, leave those checks for post-deployment and finish the others beforehand. Deployment and post-deployment repair follow [deploy.md](references/deploy.md).
 - **nh completion**: requirements and necessary verification hold. With `uat`, necessary simulated UAT has passed; unexecuted or uncovered required UAT is a blocker. Without it, state UAT was not run. Follow the review configuration and leave no unresolved blocker. If a three-document system exists, satisfy save (including full examination that finds no change necessary); if all three documents are absent, skip synchronization, report it and do not auto-init. With `deploy`, also satisfy [deployment completion](references/deploy.md#completion-criteria).
@@ -137,11 +135,11 @@ Need the three documents?          Migrating an old exp system?
 
 | Output | Permitted stage |
 | --- | --- |
-| Conversational conclusions without project-file writes | clarify, plan, review, uat |
+| Conversational conclusions without project-file writes | clarify (text/sample clarification), plan, review, uat |
 | Product code and tests | dev, fix |
 | User-facing released version | deploy, including `nh deploy` |
-| Independent project prototype under `design/<topic>/` | design |
-| Files under `doc/` | init, migrate, save; design updates only confirmed SOUL design agreements and their necessary retired rationale |
+| Independent project prototype under `design/<topic>/` | clarify (when UI/UX prototyping applies) |
+| Files under `doc/` | init, migrate, save; clarify (when UI/UX prototyping finalizes confirmed SOUL design agreements and their necessary retired rationale) |
 
 ## Closing options
 
@@ -155,8 +153,7 @@ When offering `nh` for a releasable version, show the command and its `deploy` v
 | --- | --- |
 | init | `/exp clarify` |
 | migrate | `/exp clarify`; `/exp save` to recalibrate against code |
-| clarify | `/exp design`; `/exp plan`; `/exp plan nh` or `/exp plan nh deploy`, optionally with `uat` |
-| design | Confirmed: `/exp plan`; `/exp plan nh` or `/exp plan nh deploy`, optionally with `uat`. Iterate: `/exp design`. Scope changed: `/exp clarify` |
+| clarify | Confirmed for implementation: `/exp plan`; `/exp plan nh` or `/exp plan nh deploy`, optionally with `uat`. Continue refining samples/prototype: `/exp clarify`. Design-only finalized: stop (or `/exp plan` if ready to implement) |
 | plan | `/exp review plan`; `/exp dev`; `/exp clarify` for requirement disagreement |
 | review plan | PASS: `/exp dev`. Plan blocker: `/exp plan`. Problem-definition blocker: `/exp clarify` |
 | dev | Completed: `/exp uat`; `/exp review code`; `/exp save`. Requirement/design blocker: `/exp clarify` or `/exp plan` |
@@ -174,7 +171,7 @@ Only three hot documents live under the managed project's `doc/`: no CHANGELOG, 
 - `ARCHITECTURE.md`: a compressed code map: module responsibilities, core data, important dependency boundaries and verification entry points.
 - `PROJECT_SOUL.md`: direction, non-goals, preferences, design agreements, UAT criteria, decision rationale and rejected alternatives.
 
-Save maintains all three in full. Design may persist confirmed design agreements using [doc_system.md](references/doc_system.md). Retire overturned/dead decision rationale into `doc/arxive/`; remove other retired material and let git retain history. Migration of an old exp system follows [migrate.md](references/migrate.md).
+Save maintains all three in full. UI/UX prototyping inside `clarify` may persist confirmed design agreements using [doc_system.md](references/doc_system.md). Retire overturned/dead decision rationale into `doc/arxive/`; remove other retired material and let git retain history. Migration of an old exp system follows [migrate.md](references/migrate.md).
 
 ## Hard constraints
 

@@ -1,6 +1,6 @@
-# `/exp clarify`: clarify requirements
+# `/exp clarify`: clarify requirements and expected output
 
-Use human clarification to turn what the user wants into an implementable requirement card. Do not write project files or design a solution. Human participation and nh continuation follow the [execution rules](../SKILL.md#execution-rules).
+Use human clarification to turn what the user wants—including what the end-user should see and feel—into an implementable requirement card (or a finalized UI prototype for design-only requests). Human participation and nh continuation follow the [execution rules](../SKILL.md#execution-rules).
 
 ## What to ask
 
@@ -24,6 +24,13 @@ Use human clarification to turn what the user wants into an implementable requir
 - Recommend a choice for every question so the user can accept a grounded suggestion.
 - Reuse confirmed answers. Stop asking product questions once there is enough information for the requirement card.
 
+## Visible samples and UI/UX design
+
+- **Subjective non-UI outputs (no objective oracle)**: when the expected presentation or feel lacks an objective machine criterion (such as text display formats, CLI cards, Markdown/table layouts, report structures, or interaction copy), do not rely on abstract text options alone.
+    - Present 2–3 concrete visible samples (`A`/`B`/`C`) directly in conversation, iterate `clarify -> sample -> clarify` until the user confirms the expected output, and record the confirmed format/feel in the requirement card's `Acceptance` section (zero project-file writes).
+- **UI/UX interfaces**: when the task creates or changes a visual/interactive UI surface where layout, hierarchy, visual craft or interaction feel matters, load [design.md](design.md) on demand inside `clarify` to establish the live baseline, explore direction drafts, iterate the clickable prototype under `design/<topic>/index.html`, and finalize SOUL design agreements.
+- **Pure logic / backend tasks**: skip samples and [design.md](design.md) when behavior has objective contracts without subjective presentation tradeoffs.
+
 ## Output: requirement card
 
 Show the card in the conversation, not in a file. Use these six sections, preferably one to three bullets each:
@@ -31,8 +38,9 @@ Show the card in the conversation, not in a file. Use these six sections, prefer
 ```text
 Goal             What changes for the user when this is done, not merely what code changes.
 Non-goals        What is explicitly outside this task; prevent scope expansion.
-Acceptance       Observable done/not-done criteria. Include relevant real boundaries,
-                 failure behavior and SOUL UAT criteria when they exist.
+Acceptance       Observable done/not-done criteria. Include confirmed visible-sample contracts,
+                 finalized UI prototype coordinates, relevant real boundaries, failure behavior
+                 and SOUL UAT criteria when they exist.
 Constraints      Existing decisions, dependency directions, performance, security and compatibility.
                  Carry forward the chosen work mode and UAT/deployment scope from guided entry.
 Open questions   Unresolved matters that do not block starting, and when they need answers.
@@ -43,10 +51,11 @@ Review advice    For plan/code/fix: necessity, recommended rounds, and one reaso
 - Review configuration and execution are defined in [review.md](review.md#review-configuration).
 - Resolve any applicable setup choices missed at [guided entry](../SKILL.md#entry) before handing off.
 - If an answer or confirmation is still required, deliver the choices with the card under the [choice rules](../SKILL.md#execution-rules).
+- For a design-only task (the user does not want implementation yet), once the prototype is finalized and SOUL design memory is persisted under [design.md](design.md), close cleanly without forcing `plan` or `dev`.
 - Once the requirements and applicable settings are settled, offer [closing options](../SKILL.md#closing-options) in ordinary mode or continue in `nh`.
 
 ## Boundaries
 
-- Do not design the technical solution, schedule implementation steps or estimate effort; those belong to plan.
-- Do not modify project files, including the three documents. Installation-level language setup is governed separately by [Entry](../SKILL.md#entry).
+- Do not design the technical implementation, schedule implementation steps or estimate effort; those belong to plan.
+- Do not modify product code, tests, `PRODUCT_SPEC.md` or `ARCHITECTURE.md`. Pure text/sample clarification writes no project files; only UI/UX prototyping under [design.md](design.md) may write under `design/<topic>/` and persist confirmed SOUL design agreements. Installation-level preference setup is governed separately by [Entry](../SKILL.md#entry).
 - Keep stable cross-task preferences discovered here in the conversation. Persist them through a later authorized save.
