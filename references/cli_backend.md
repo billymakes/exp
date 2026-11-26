@@ -1,6 +1,6 @@
 # External CLI backends
 
-Load this reference only when configuring, probing or invoking an external CLI backend for `dev`, `fix` or `review`.
+Load this reference only when configuring, probing or invoking an external CLI backend for `dev`, `fix`, `review` or on-demand read-only investigation.
 
 ## Setup and CLI cache
 
@@ -29,10 +29,12 @@ Load this reference only when configuring, probing or invoking an external CLI b
 
 - **Closed `stdin`, zero workspace residue**: pass task or review packets via EOF-closed `stdin` (such as a shell heredoc `<<'EOF'` or an OS temporary file under `$TMPDIR`/`$TEMP` removed immediately on exit) so any unexpected interactive prompt receives EOF and exits instead of hanging.
     - Never create `.codex-tasks/` or other scratch files inside the project or modify `.git/info/exclude`.
-- **Live streaming progress**: preserve `<cli>`'s `stderr`/`stdout` stream (do not silence with `2>/dev/null`) and invoke long runs through the host's native background/async command mechanism so the user can inspect live step logs in the host task panel.
-    - State the dispatched `<cli>`, stage and host task identifier in one line when starting; do not spam intermediate logs into chat.
-- **Single in-flight process lock**: allow at most one active external CLI dispatch at a time and retain its host task identifier in this conversation.
+- **Live streaming progress & log reflow cap**: preserve `<cli>`'s `stderr`/`stdout` stream (do not silence with `2>/dev/null`) and invoke long runs through the host's native background/async command mechanism so the user can inspect live step logs in the host task panel while the main agent stays asynchronously suspended.
+    - Instruct `<cli>` to emit concise `[MILESTONE] <one-line progress>` lines at key checkpoints (such as red confirmed, green confirmed, regression pass or blocker hit); state the dispatched `<cli>`, stage and host task identifier in one line when starting, do not spam intermediate logs into chat, and consume only the concise structured receipt on exit instead of pulling verbose raw build/test logs into main-conversation context.
+- **On-demand read-only research & reproduction**: when a task requires broad codebase exploration or log/fault reproduction and an external CLI is configured, the main agent may dispatch `<cli>` in `read-only` mode to inspect the relevant code or logs and return a compact fact brief (file paths, symbol line numbers, root-cause evidence and open forks—no raw file dumps or long logs) to keep main-session context lean.
+- **Scope-aware concurrency lock**: allow parallel `read-only` CLI dispatches (such as independent module probes) and allow parallel `write` dispatches **only** when subtasks operate on strictly disjoint file sets (or isolated `git worktree`s) with zero shared-interface overlap; wait for the whole batch to exit together rather than waking the main agent turn-by-turn.
+    - Keep a strict single in-flight process lock for any overlapping files or shared working tree, and retain every active host task identifier in this conversation.
     - A synchronous wait window returning while the task remains `running` is normal execution, not a timeout or failure: continue waiting on that same identifier without an arbitrary time limit as long as the process is alive and not stalled on an explicit auth/permission error.
     - If consecutive checks show no new output and no workspace progress, or logs loop on the same error without advancing, treat the task as stalled and terminate it before reporting blocked; prefer longer async wait and check intervals over frequent short polling that repeatedly reloads main-conversation context.
-- **Terminate before retry or fallback**: never start a second CLI process while an earlier dispatch has not exited.
+- **Terminate before retry or fallback**: never start a replacement CLI process for the same or overlapping scope while an earlier dispatch has not exited.
     - Before retrying a failed or stalled run or switching to `native`, confirm the prior task has exited (or kill it and verify termination).

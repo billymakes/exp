@@ -74,6 +74,7 @@ Before running a stage, read `preferences.local.md` beside this installed `SKILL
 - **Read for the task**: before `clarify`, `plan`, `dev`, `fix`, `uat`, `review` or `deploy`, read the relevant parts of the three documents (including SOUL design agreements), then inspect the necessary code. Follow the task's scope; do not read the entire repository indiscriminately.
     - Missing documents do not by themselves block these stages. Use the available material; do not require init first.
     - Code is authoritative when documents disagree with it. Continue from code reality; document corrections belong to save.
+    - When an external CLI backend is configured and a task requires broad read-only code or log investigation, you may delegate that read-only exploration under [cli_backend.md](references/cli_backend.md#dispatch-progress-and-in-flight-lock) and work from its compact fact brief to avoid bloating main-session context.
 - **No separate task state**: do not create machine ledgers, takeover markers or progress snapshots. Project facts come from code, git and the three documents. Keep authorization, stage outputs, review counts and task-owned worker/reviewer identifiers in this conversation. If context is insufficient to recover them, state the gap; do not guess or promise automatic recovery after the process exits. Installation-level preferences in `preferences.local.md` are user settings, not project/task state.
 - **Do not ask what is known**: use the conversation, current documents, code and reversible defaults. Consult targeted git history only for missing background or decision rationale that matters to the current judgment. Do not present unverified motives as facts.
 - **Protected decisions**: before touching `[DECISION:<id>]` in plan/dev/fix, locate the marker and check its rationale and rejected alternatives, usually in `PROJECT_SOUL.md`. Explain why the change is allowed.
@@ -82,7 +83,7 @@ Before running a stage, read `preferences.local.md` beside this installed `SKILL
 
 ## Command table
 
-On entering a stage, **read only its reference below** (plus [design.md](references/design.md) when `clarify` involves UI/UX prototyping, and [cli_backend.md](references/cli_backend.md) when an external CLI backend is active for `dev`, `fix` or `review`). During nh, load each reference when that stage is reached; do not preload the others.
+On entering a stage, **read only its reference below** (plus [design.md](references/design.md) when `clarify` involves UI/UX prototyping, and [cli_backend.md](references/cli_backend.md) when an external CLI backend is active for `dev`, `fix`, `review` or on-demand read-only investigation). During nh, load each reference when that stage is reached; do not preload the others.
 
 | Command | Stage | Reads | Writes | Reference |
 | --- | --- | --- | --- | --- |
