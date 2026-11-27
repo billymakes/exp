@@ -2,6 +2,11 @@
 
 # exp
 
+[![License: MIT](https://img.shields.io/badge/License-MIT-2563eb?style=flat)](LICENSE)
+[![Agent Skills](https://img.shields.io/badge/Agent_Skills-Claude_Code_%7C_Codex_%7C_Antigravity-111827?style=flat)](#1-安装)
+[![Zero Daemon](https://img.shields.io/badge/Runtime-Zero_Daemon_%C2%B7_Zero_Hooks-059669?style=flat)](#30-秒上手)
+[![GitHub Stars](https://img.shields.io/github/stars/billymakes/exp?style=flat&label=Stars&color=f59e0b)](https://github.com/billymakes/exp)
+
 **让 AI 编码项目在第 100 天依然健康，而不只是第 1 天能跑。**
 
 一个零守护进程、由人掌控边界的工程化 Skill，专为使用 AI Coding Agent（Claude Code、Codex、Antigravity 及其他支持 Agent Skills 的宿主）的个人开发者与独立构建者打造。

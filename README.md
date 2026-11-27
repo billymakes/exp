@@ -2,6 +2,11 @@
 
 # exp
 
+[![License: MIT](https://img.shields.io/badge/License-MIT-2563eb?style=flat)](LICENSE)
+[![Agent Skills](https://img.shields.io/badge/Agent_Skills-Claude_Code_%7C_Codex_%7C_Antigravity-111827?style=flat)](#1-install)
+[![Zero Daemon](https://img.shields.io/badge/Runtime-Zero_Daemon_%C2%B7_Zero_Hooks-059669?style=flat)](#quick-start)
+[![GitHub Stars](https://img.shields.io/github/stars/billymakes/exp?style=flat&label=Stars&color=f59e0b)](https://github.com/billymakes/exp)
+
 **Keep AI coding projects healthy on Day 100 — not just Day 1.**
 
 A zero-daemon, human-directed engineering skill for solo builders using AI coding agents (Claude Code, Codex, Antigravity, and other Agent Skills hosts).
