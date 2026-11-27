@@ -205,6 +205,12 @@ npx skills update                                    # Update external skills an
 - [references/](references/) — stage-specific rules loaded on demand.
 - [scripts/chrome_ext.js](scripts/chrome_ext.js) — optional macOS Chrome extension helper.
 
+## Author & discussions
+
+Built by **[Billy (`billymakes`)](https://github.com/billymakes)**.
+
+Hit a Day-30 failure mode in your AI coding workflow, want to debate these design tradeoffs, or exploring AI engineering collaborations? Start a thread in [GitHub Discussions](https://github.com/billymakes/exp/discussions) or [reach out by email](mailto:n77730763@gmail.com).
+
 ## License
 
 [MIT](LICENSE) — Copyright (c) 2026 Billy (billymakes).

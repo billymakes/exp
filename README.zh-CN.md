@@ -205,6 +205,12 @@ npx skills update                                    # 随时更新外部 Skill
 - [references/](references/) — 各阶段按需加载的专项规则。
 - [scripts/chrome_ext.js](scripts/chrome_ext.js) — 可选的 macOS Chrome 扩展调试辅助脚本。
 
+## 作者与交流
+
+由 **[Billy (`billymakes`)](https://github.com/billymakes)** 打造与维护。
+
+如果你也在长期 AI 编程项目里踩过第 30 天的坑、想探讨这些反直觉设计取舍，或有 AI 工程化相关的合作与交流机会，欢迎在 [GitHub Discussions](https://github.com/billymakes/exp/discussions) 发起讨论，或直接[发邮件联系](mailto:n77730763@gmail.com)。
+
 ## 许可证
 
 [MIT](LICENSE) — Copyright (c) 2026 Billy (billymakes).
