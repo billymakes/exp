@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="286" height="20" role="img" aria-label="Agent Skills: Claude Code, Codex, Antigravity">
+  <clipPath id="r"><rect width="286" height="20" rx="3" fill="#fff"/></clipPath>
+  <g clip-path="url(#r)">
+    <rect width="80" height="20" fill="#555"/>
+    <rect x="80" width="206" height="20" fill="#111827"/>
+  </g>
+  <g fill="#fff" text-anchor="middle" font-family="Verdana,Geneva,DejaVu Sans,sans-serif" font-size="11">
+    <text x="40" y="14">Agent Skills</text>
+    <text x="183" y="14">Claude Code · Codex · Antigravity</text>
+  </g>
+</svg>

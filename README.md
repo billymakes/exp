@@ -2,10 +2,9 @@
 
 # exp
 
-[![License: MIT](https://img.shields.io/static/v1?label=License&message=MIT&color=2563eb&style=flat)](LICENSE)
-[![Agent Skills](https://img.shields.io/static/v1?label=Agent%20Skills&message=Claude%20Code%20%7C%20Codex%20%7C%20Antigravity&color=111827&style=flat)](#1-install)
-[![Zero Daemon](https://img.shields.io/static/v1?label=Runtime&message=Zero%20Daemon%20%7C%20Zero%20Hooks&color=059669&style=flat)](#quick-start)
-[![GitHub Stars](https://img.shields.io/github/stars/billymakes/exp?style=flat&label=Stars&color=f59e0b)](https://github.com/billymakes/exp)
+[![License: MIT](.github/badges/license.svg)](LICENSE)
+[![Agent Skills](.github/badges/agents.svg)](#1-install)
+[![Zero Daemon](.github/badges/runtime.svg)](#quick-start)
 
 **Keep AI coding projects healthy on Day 100 — not just Day 1.**
 
