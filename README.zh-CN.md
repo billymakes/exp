@@ -195,7 +195,8 @@ npx skills update                                    # 随时更新外部 Skill
 ```
 
 - 需要真实应用截图参考或既有设计稿时，按宿主支持接入对应设计 MCP（如 Mobbin、Figma）。
-- 首次运行 UI 原型且未安装外部同伴时，`exp` 仅提供一次非阻塞提示并将选择记入 `preferences.local.md`，后续不再重复打扰。
+- 宿主自带设计工具时（如 Claude 中的 Design Artifact 类型），`exp` 默认用它绘制，定稿仍导出到 `design/<topic>/index.html`；此时项目截图与代码会发送到该设计服务。
+- 首次运行 UI 原型且宿主无设计工具、也未安装外部同伴时，`exp` 仅提供一次非阻塞提示并将选择记入 `preferences.local.md`，后续不再重复打扰。
 
 ## 能力与诚实边界
 
