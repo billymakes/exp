@@ -9,7 +9,7 @@ Before detail questions:
 - **Restore the goal**: state the user outcome behind the proposed solution, and judge the idea against that goal rather than its wording.
 - **Improve before collecting details**: the main case is an idea that works but leaves major room for improvement—in product value, technical approach or UI/UX—measured against the restored goal; an infeasible idea is one such case.
     - Raise it only when the gain or failure condition is substantive and grounded in code, SOUL or cited precedent.
-    - If the direction already holds, say so in one line and move on; do not manufacture alternatives or nitpick details.
+    - If the direction already holds, state the restored goal and why it holds after walking the real user path under real conditions, then move on; technical feasibility alone does not establish that it holds. Do not manufacture alternatives or nitpick details.
 - **Respect recorded intent**: check SOUL direction and rejected alternatives first; do not re-propose a rejected approach without new evidence.
 - **Precedent research**: when the judgment depends on external product, technical or UI/UX precedent, offer research as a choice and research only after the user agrees.
 - **The user decides**: offer the improvement as the recommended choice beside keeping the original idea. If the user keeps it, record the objection in the card's `Direction` and proceed without blocking or rearguing.
