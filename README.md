@@ -196,7 +196,8 @@ npx skills update                                    # Update external skills an
 
 - Connect a UI reference or design MCP supported by your host (for example Mobbin or Figma) when real-app references or existing design files apply.
 - When the host has its own design tool (for example, the Design artifact type in Claude), `exp` draws with it by default and still exports the confirmed prototype to `design/<topic>/index.html`; project screenshots and code then go to that design service.
-- On your first UI prototyping run with no host design tool or companion, `exp` offers one non-blocking choice and saves it in `preferences.local.md`.
+- On your first UI prototyping run, `exp` offers one non-blocking choice—which installed companions to prefer, or whether to install one when there are none and no host design tool—and saves it in `preferences.local.md` as `- Design companions: <names>|none`.
+- Each direction draft and high-fidelity handoff names the design tool and companions actually invoked, or states none.
 
 ## Capabilities and honest boundaries
 
