@@ -19,7 +19,7 @@ Every rule in `exp` is what survived after months of real projects and overturni
 
 | Where AI coding breaks | Bare AI coding (no skill) | Heavy workflow / multi-agent skills | `exp` |
 | --- | --- | --- | --- |
-| **Clarifying what you actually want** | Guesses hidden product tradeoffs and builds the wrong thing fast | Dumps an upfront questionnaire or text-only specs; still misses visual/subjective feel | **Progressive, dependency-driven `clarify`**—never asks what code already knows; shows **visible A/B/C samples** (and live-baseline clickable UI prototypes on demand) before writing code |
+| **Clarifying what you actually want** | Guesses hidden product tradeoffs, or faithfully builds your first idea as-is | Dumps an upfront questionnaire or text-only specs; records your idea without improving it | **Co-creative, dependency-driven `clarify`**—restores the goal behind your idea and proposes substantive product/technical/UX improvements (you decide); never asks what code already knows; shows **visible A/B/C samples** (and live-baseline clickable UI prototypes on demand) before writing code |
 | **Independent review** | Self-reviews inside the author's own framing; blind to its own blind spots | Endless nitpicking on trivia that piles up patches, or rubber-stamps without reading real code | **Hunts real blind spots, not surface nitpicks**—forms an independent view from the real repo (proven by a verbatim source anchor) and your **original words** before seeing the author's output |
 | **Code & test longevity** | Stacks parallel helpers and symptom patches; tests copy implementation output ("fake green") | Adds new patch-test files every task until the suite bloats and turns brittle | **Built for your 10th iteration, not just the 1st**—independent test oracles, 2-failure root-cause circuit breaker, and post-green consolidation (delete/merge before adding) |
 | **Real-world verification & shipping** | Declares "done" on passing unit tests or mocks; broken in the real app or never verified live | Stops at local diff/PR or trusts stale screenshots after later edits | **Real-environment `uat` + verified `deploy`** (explicitly authorized)—mocks never count, later edits invalidate affected UAT, and `deploy` finishes only when live user availability is proven |
@@ -86,11 +86,12 @@ On your first run, `exp` asks two quick questions and saves them in a git-ignore
 
 Most AI coding workflows stop at 1st-order rules (*"add docs"*, *"add AI review"*, *"add tests"*)—or 2nd-order patches (*"cap review rounds"*, *"drop docs"*). In real long-lived projects, both layers still break. Every mechanism below is what survived after overturning our own designs round after round.
 
-### 1. Clarify & UI Design — Stop dumping questionnaires; align with visible samples
+### 1. Clarify & UI Design — Co-create the idea, then align with visible samples
 
-- **First instinct:** Either let the agent start coding immediately, or dump a 10-question upfront spec form.
-- **Why 1st & 2nd instincts break:** Guessing builds the wrong thing fast (especially painful if you're new to coding). Upfront forms ask downstream questions whose premises aren't settled yet—and plain text never aligns subjective feel (*"make it clean"* means two different things to you and the model).
+- **First instinct:** Either let the agent start coding immediately, or dump a 10-question upfront spec form and build exactly what you answered.
+- **Why 1st & 2nd instincts break:** Guessing builds the wrong thing fast (especially painful if you're new to coding). Upfront forms ask downstream questions whose premises aren't settled yet—and plain text never aligns subjective feel (*"make it clean"* means two different things to you and the model). Worse, both treat your first idea as final: an inspiration often works but leaves large room for improvement in product, technical approach or UX, and a pure requirement collector just implements it faithfully.
 - **Where `exp` landed:**
+  - **Co-create before collecting details:** `exp` restores the goal behind your proposed solution, then raises an improvement only when it is substantive and grounded (code, `PROJECT_SOUL`, or precedent research you approve). A sound idea gets a one-line confirmation, not manufactured alternatives. You decide; a kept choice and its objection are recorded on the requirement card.
   - **Progressive, dependency-driven questioning:** Never asks what code, git, or `PROJECT_SOUL` already knows, or what's cheaply reversible. Independent questions are grouped into one clickable round; downstream questions appear only after prerequisites settle.
   - **Visible samples before code:** When presentation lacks an objective machine test (CLI cards, copy, layouts), `exp` shows 2–3 concrete `A`/`B`/`C` samples directly in chat.
   - **On-demand UI/UX prototyping inside `clarify`:** For visual surfaces, `exp` captures the live baseline, draws 2–3 genuinely distinct design theses (not color reskins), and iterates a clickable HTML/CSS/SVG prototype. **The agent owns baseline visual craft; you make direction calls.** Nothing is coded until you sign off on the requirement card.
@@ -149,7 +150,7 @@ You never have to memorize stage commands—`/exp <your task>` handles routing. 
 | --- | --- | --- |
 | `init` | `/exp init` | Establish the three-document system from code/git reality |
 | `migrate` | `/exp migrate` | Move a legacy exp setup to the current standard without deleting retired knowledge |
-| `clarify` | `/exp clarify` | Progressive requirement clarification, visible samples, on-demand UI prototyping, and review config |
+| `clarify` | `/exp clarify` | Co-create and refine requirements, progressive clarification, visible samples, on-demand UI prototyping, and review config |
 | `plan` | `/exp plan` | Remove real implementation uncertainty and map acceptance to verification |
 | `review` | `/exp review plan\|code\|fix` | Independent blind-spot review (native subagent or local CLI) |
 | `dev` | `/exp dev` | Vertical-slice TDD implementation and post-green consolidation |
