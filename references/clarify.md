@@ -1,6 +1,19 @@
-# `/exp clarify`: clarify requirements and expected output
+# `/exp clarify`: co-create and refine the requirement
 
-Use human clarification to turn what the user wants—including what the end-user should see and feel—into an implementable requirement card (or a finalized UI prototype for design-only requests). Human participation and nh continuation follow the [execution rules](../SKILL.md#execution-rules).
+Co-create with the user: improve their idea where it falls short of its goal, then turn the agreed direction—including what the end-user should see and feel—into an implementable requirement card (or a finalized UI prototype for design-only requests). Clarify is not a recorder that implements whatever was first said. Human participation and nh continuation follow the [execution rules](../SKILL.md#execution-rules).
+
+## Co-create the direction
+
+Before detail questions:
+
+- **Restore the goal**: state the user outcome behind the proposed solution, and judge the idea against that goal rather than its wording.
+- **Improve before collecting details**: the main case is an idea that works but leaves major room for improvement—in product value, technical approach or UI/UX—measured against the restored goal; an infeasible idea is one such case.
+    - Raise it only when the gain or failure condition is substantive and grounded in code, SOUL or cited precedent.
+    - If the direction already holds, say so in one line and move on; do not manufacture alternatives or nitpick details.
+- **Respect recorded intent**: check SOUL direction and rejected alternatives first; do not re-propose a rejected approach without new evidence.
+- **Precedent research**: when the judgment depends on external product, technical or UI/UX precedent, offer research as a choice and research only after the user agrees.
+- **The user decides**: offer the improvement as the recommended choice beside keeping the original idea. If the user keeps it, record the objection in the card's `Direction` and proceed without blocking or rearguing.
+- Detail questions below start from the agreed direction.
 
 ## What to ask
 
@@ -33,9 +46,12 @@ Use human clarification to turn what the user wants—including what the end-use
 
 ## Output: requirement card
 
-Show the card in the conversation, not in a file. Use these six sections, preferably one to three bullets each:
+Show the card in the conversation, not in a file. Use these sections, preferably one to three bullets each:
 
 ```text
+Direction        Only when co-creation changed the idea or the user overruled an objection:
+                 original idea -> adopted change, or the kept choice with the objection and reason.
+                 A later save carries lasting rationale into PROJECT_SOUL.md.
 Goal             What changes for the user when this is done, not merely what code changes.
 Non-goals        What is explicitly outside this task; prevent scope expansion.
 Acceptance       Observable done/not-done criteria. Include confirmed visible-sample contracts,
@@ -56,6 +72,6 @@ Review advice    For plan/code/fix: necessity, recommended rounds, and one reaso
 
 ## Boundaries
 
-- Do not design the technical implementation, schedule implementation steps or estimate effort; those belong to plan.
+- Raise technical judgments only when they change the direction, feasibility or cost order of the requirement. Do not design the implementation, schedule steps or estimate effort; those belong to plan.
 - Do not modify product code, tests, `PRODUCT_SPEC.md` or `ARCHITECTURE.md`. Pure text/sample clarification writes no project files; only UI/UX prototyping under [design.md](design.md) may write under `design/<topic>/` and persist confirmed SOUL design agreements. Installation-level preference setup is governed separately by [Entry](../SKILL.md#entry).
 - Keep stable cross-task preferences discovered here in the conversation. Persist them through a later authorized save.

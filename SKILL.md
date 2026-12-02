@@ -89,7 +89,7 @@ On entering a stage, **read only its reference below** (plus [design.md](referen
 | --- | --- | --- | --- | --- |
 | `/exp init` | Establish the three documents | Code, git | Three documents | [doc_system.md](references/doc_system.md) |
 | `/exp migrate` | Migrate an old exp system | Existing `doc/` | Three documents and `doc/arxive/` | [migrate.md](references/migrate.md) |
-| `/exp clarify` | Clarify requirements and expected user-visible output/UI | Conversation, code, SOUL (plus live UI/design system when UI prototyping applies) | None for text/sample clarification; independent prototype under `design/<topic>/` and confirmed SOUL design agreements when UI prototyping applies; requirement card in conversation | [clarify.md](references/clarify.md) (loads [design.md](references/design.md) on demand for UI/UX) |
+| `/exp clarify` | Co-create and refine requirements and expected user-visible output/UI | Conversation, code, SOUL (plus live UI/design system when UI prototyping applies) | None for text/sample clarification; independent prototype under `design/<topic>/` and confirmed SOUL design agreements when UI prototyping applies; requirement card in conversation | [clarify.md](references/clarify.md) (loads [design.md](references/design.md) on demand for UI/UX) |
 | `/exp plan` | Plan implementation | Confirmed requirements/design, code, ARCHITECTURE | None; plan in conversation | [plan.md](references/plan.md) |
 | `/exp review` | Independent review | Plan/diff/failure and repair evidence | No product changes; review report in conversation | [review.md](references/review.md) |
 | `/exp dev` | TDD implementation | Plan, contracts | Product code and tests | [tdd.md](references/tdd.md) |
@@ -105,7 +105,7 @@ Need the three documents?          Migrating an old exp system?
          init                               migrate
            +-----------------+----------------+
                              v
-                          clarify       requirements & expected output/UI -> confirmed card (and prototype if UI)
+                          clarify       co-create requirements & expected output/UI -> confirmed card (and prototype if UI)
                              v
                             plan        requirement card -> implementation plan
                              v
