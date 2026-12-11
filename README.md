@@ -23,7 +23,7 @@ Every rule in `exp` is what survived after months of real projects and overturni
 | **Independent review** | Self-reviews inside the author's own framing; blind to its own blind spots | Endless nitpicking on trivia that piles up patches, or rubber-stamps without reading real code | **Hunts real blind spots, not surface nitpicks**—forms an independent view from the real repo (proven by a verbatim source anchor) and your **original words** before seeing the author's output |
 | **Code & test longevity** | Stacks parallel helpers and symptom patches; tests copy implementation output ("fake green") | Adds new patch-test files every task until the suite bloats and turns brittle | **Built for your 10th iteration, not just the 1st**—independent test oracles, 2-failure root-cause circuit breaker, and post-green consolidation (delete/merge before adding) |
 | **Real-world verification & shipping** | Declares "done" on passing unit tests or mocks; broken in the real app or never verified live | Stops at local diff/PR or trusts stale screenshots after later edits | **Real-environment `uat` + verified `deploy`** (explicitly authorized)—mocks never count, later edits invalidate affected UAT, and `deploy` finishes only when live user availability is proven |
-| **Project memory & docs** | None—new sessions keep re-proposing dead ends you already rejected | Append-only specs and ledgers that drift from code and pollute context | **Preserves what code can never show (*why not*)**—3 hot docs under a strict admission bar; every save purifies all three in full instead of appending history |
+| **Project memory & docs** | None—new sessions keep re-proposing dead ends you already rejected | Append-only specs and ledgers that drift from code and pollute context | **Preserves what code can never show (*why not*)**—3 hot docs under a strict admission bar; daily `/exp save` syncs only task deltas and triggers `/exp save prune` when docs cross health thresholds |
 | **Control & cognitive load** | Unpredictable; quality floor depends entirely on how well you prompt | Rigid `state.json` gates, hooks, and command memorization slow down tiny changes | **Zero state machines, high floor out of the box**—start with `/exp <plain task>` and one clickable setup card; step-by-step by default, explicit `nh` autopilot only after you sign off |
 
 ## Quick start
@@ -112,7 +112,7 @@ Most AI coding workflows stop at 1st-order rules (*"add docs"*, *"add AI review"
 - **Where `exp` landed:**
   - **One ruthless admission bar:** Keep only `PRODUCT_SPEC.md`, `ARCHITECTURE.md`, and `PROJECT_SOUL.md`. An entry enters only if a capable agent with code, tests, and git would act wrongly or have to ask you again without it.
   - **Hard split between reality and intent:** `SPEC` and `ARCHITECTURE` hold non-obvious, code-provable reality; `PROJECT_SOUL` guards human direction, non-goals, confirmed preferences, design/UAT agreements, and rejected alternatives.
-  - **Full purification on every `/exp save`:** Instead of appending changelogs, `save` evaluates and deduplicates all three files in full. Overturned decision rationale retires to `doc/arxive/PROJECT_SOUL.md`; everything else obsolete is deleted and left to git.
+  - **Decoupled daily sync & dedicated purification:** Daily `/exp save` defaults to no write, syncs only high-ROI task deltas in place without appending changelogs or stuffing clauses into old bullets, and runs a doc-health check—automatically putting `/exp save prune` first in native closing choices when a doc exceeds `8,000` chars, total exceeds `18,000` chars, or an entry exceeds `180` chars. `/exp save prune` runs dedicated subtraction across all three files under an inverted burden of proof, retiring overturned rationale and settled tactical SOUL decisions to `doc/arxive/PROJECT_SOUL.md` while deleting other obsolete drag for git.
 
 ### 4. TDD, Bug Repair & Real-Environment UAT — Real evidence, not fake green
 
@@ -156,7 +156,7 @@ You never have to memorize stage commands—`/exp <your task>` handles routing. 
 | `dev` | `/exp dev` | Vertical-slice TDD implementation and post-green consolidation |
 | `fix` | `/exp fix` | Evidence-based root-cause repair with a 2-failure circuit breaker |
 | `uat` | `/exp uat` | Real-environment acceptance or bug reproduction |
-| `save` | `/exp save` | Full-document purification, reality/intent alignment, and reviewer cleanup |
+| `save` | `/exp save [prune]` | Daily task-scoped sync + doc-health check + reviewer cleanup; `prune` runs full-document purification |
 | `deploy` | `/exp deploy` | Publish a confirmed scope and prove intended users can access it |
 
 *Ordinary commands stop after their stage and offer clickable next steps. `nh` supports `clarify`, `plan`, `dev`, `fix`, `uat`, and `review`.*

@@ -48,6 +48,7 @@ Before running a stage, read `preferences.local.md` beside this installed `SKILL
 - The `uat` modifier must follow `nh` and authorizes simulated UAT for this run. Entering at `uat` is equivalent to including that modifier. Without authorization, nh skips UAT. An explicit ordinary `/exp uat` authorizes that stage.
 - `deploy` can be an independent stage or a modifier after `nh`, authorizing deployment after save. The `uat` and `deploy` modifiers can appear together in either order and authorize their respective actions.
 - The review target is `plan|code|fix`. Infer a missing target from context and state it before dispatch.
+- `/exp save` defaults to lightweight task-scoped sync plus a doc-health check; `/exp save prune` (or an explicit full-cleanup request under `/exp save`) runs dedicated full-document purification.
 
 ## Execution rules
 
@@ -97,7 +98,7 @@ On entering a stage, **read only its reference below** (plus [design.md](referen
 | `/exp dev` | TDD implementation | Plan, contracts | Product code and tests | [tdd.md](references/tdd.md) |
 | `/exp fix` | Evidence-based bug repair | Objective red evidence | Product code and automatable regression tests | [tdd.md](references/tdd.md) |
 | `/exp uat` | Real-environment simulated UAT or reproduction | UAT criteria, requirements, ARCHITECTURE procedures, bug report | None; evidence in conversation | [uat.md](references/uat.md) |
-| `/exp save` | Read and purify all three documents; align reality and preserve intent; finish task-owned reviewers | Full documents, diff/commits, conversation | Three documents and `doc/arxive/` | [doc_system.md](references/doc_system.md), all save sections |
+| `/exp save [prune]` | Daily: sync task delta, check doc health, finish task-owned reviewers; `prune`: full-document purification | Daily: relevant doc sections, diff/commits, conversation; `prune`: full three documents | Three documents and `doc/arxive/` | [doc_system.md](references/doc_system.md), relevant save sections |
 | `/exp deploy` | Deploy and verify user availability | Final version, verification, release entry points, live state | Release artifacts and target environment; report in conversation | [deploy.md](references/deploy.md) |
 
 ## Stage map
@@ -119,7 +120,7 @@ Need the three documents?          Migrating an old exp system?
                              v
                       review code|fix   according to the review configuration
                              v
-                            save        purify documents; finish reviewers
+                            save        sync delta & check doc health; finish reviewers (prune on demand)
                              v
                            deploy       ordinary: selected; nh: deploy modifier
 ```
@@ -129,7 +130,7 @@ Need the three documents?          Migrating an old exp system?
     - After completed clarification, `/exp plan nh` continues the work. After fix, `/exp review fix nh` continues without repeating completed stages.
 - Route review findings to plan or dev/fix, repair them, then follow the review configuration. Failed UAT or a successful bug reproduction goes to fix. Any subsequent dev/fix change (including review-driven changes) invalidates affected UAT results; with `uat`, rerun those checks before further review or closure. Changes to requirements or acceptance criteria return to human clarification.
 - Identify criteria that can be checked only after release. With `deploy`, leave those checks for post-deployment and finish the others beforehand. Deployment and post-deployment repair follow [deploy.md](references/deploy.md).
-- **nh completion**: requirements and necessary verification hold. With `uat`, necessary simulated UAT has passed; unexecuted or uncovered required UAT is a blocker. Without it, state UAT was not run. Follow the review configuration and leave no unresolved blocker. If a three-document system exists, satisfy save (including full examination that finds no change necessary); if all three documents are absent, skip synchronization, report it and do not auto-init. With `deploy`, also satisfy [deployment completion](references/deploy.md#completion-criteria).
+- **nh completion**: requirements and necessary verification hold. With `uat`, necessary simulated UAT has passed; unexecuted or uncovered required UAT is a blocker. Without it, state UAT was not run. Follow the review configuration and leave no unresolved blocker. If a three-document system exists, satisfy daily save (including confirming no change is needed and running the doc-health check); if all three documents are absent, skip synchronization, report it and do not auto-init. With `deploy`, also satisfy [deployment completion](references/deploy.md#completion-criteria).
     - Report actual outputs, verification, review counts per target, skipped or not independently rechecked work, document results and remaining risks. Then follow [Closing options](#closing-options).
     - Seek missing evidence autonomously first. If necessary verification or a required capability genuinely cannot be completed, report the blocker; do not call it a successful result or a strategic choice. Ordinary waiting is not handed to the user.
 ## Closing options
@@ -151,7 +152,7 @@ When offering `nh` for a releasable version, show the command and its `deploy` v
 | fix | Repaired: `/exp uat`; `/exp review fix`; `/exp review fix nh` or `/exp review fix nh deploy`; `/exp save`. Missing evidence: `/exp uat` reproduction or `/exp clarify` |
 | uat | Passed: `/exp review code` or `/exp review fix`; `/exp save`. Failure/reproduced bug: `/exp fix` with red evidence. Not reproduced: `/exp clarify` |
 | review code / review fix | Repair findings: `/exp dev` or `/exp fix`. PASS: `/exp save` |
-| save | Releasable version without evidence of availability for that version: `/exp deploy`. Otherwise, as applicable: `/exp dev` or `/exp clarify` |
+| save | Doc-health threshold exceeded: `/exp save prune` (Recommended, first). Releasable version without evidence of availability for that version: `/exp deploy`. Otherwise, as applicable: `/exp dev` or `/exp clarify` |
 | deploy | Recoverable release failure: `/exp deploy`. Implementation defect: `/exp fix`. Scope changed: `/exp clarify`. New durable environment facts: `/exp save` |
 
 ## Three documents
@@ -162,7 +163,7 @@ Only three hot documents live under the managed project's `doc/`: no CHANGELOG, 
 - `ARCHITECTURE.md`: a compressed code map: module responsibilities, core data, important dependency boundaries and verification entry points.
 - `PROJECT_SOUL.md`: direction, non-goals, preferences, design agreements, UAT criteria, decision rationale and rejected alternatives.
 
-Save maintains all three in full. UI/UX prototyping inside `clarify` may persist confirmed design agreements using [doc_system.md](references/doc_system.md). Retire overturned/dead decision rationale into `doc/arxive/`; remove other retired material and let git retain history. Migration of an old exp system follows [migrate.md](references/migrate.md).
+Daily save syncs task-scoped changes under strict admission and checks doc health; `/exp save prune` runs dedicated full-document purification. UI/UX prototyping inside `clarify` may persist confirmed design agreements using [doc_system.md](references/doc_system.md). Retire overturned/dead decision rationale—and, during `prune`, settled tactical SOUL decisions—into `doc/arxive/`; remove other retired material and let git retain history. Migration of an old exp system follows [migrate.md](references/migrate.md).
 
 ## Hard constraints
 

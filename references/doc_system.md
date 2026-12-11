@@ -1,19 +1,20 @@
 # Three-document loop: init and save
 
-Init/save share the definitions below. Init reads only the sections it needs. Save must read Document definitions, Field conventions and every save section; reading only persistence or the changed section is insufficient. UI design finalization inside `clarify` reads definitions, conventions and the SOUL template; read retirement rules as well when retiring old rationale, without starting a full save.
+Init/save share the definitions below. Init reads only the sections it needs. Daily save reads Document definitions, Field conventions, Daily save (default), Persistence authorization, Persistence and closure, and Boundaries; `/exp save prune` reads Dedicated prune (`/exp save prune`) instead of Daily save. UI design finalization inside `clarify` reads definitions, conventions and the SOUL template; read retirement rules as well when retiring old rationale, without starting a full save.
 
 ## Document definitions
 
 Responsibilities are defined in [SKILL.md](../SKILL.md#three-documents). This reference supplies admission criteria, reality-versus-intent placement, entry shape and field conventions. Generate document prose/headings using the output-language policy in [Entry](../SKILL.md#entry); the filenames remain unchanged.
 
-- **Admission criteria apply to all three documents and justify removal.** Imagine a capable agent with only code, tests and git, unable to read this entry: would a foreseeable future action go wrong, be worse, or require asking the user again?
+- **Admission criteria apply to all three documents and justify removal.** Default to **no write**: imagine a capable agent with only code, tests and git, unable to read this entry—would a foreseeable future action go wrong, be worse, or require asking the user again?
     - Write only if yes, and only the minimum information needed to act correctly. If no, do not write it; remove an existing unnecessary entry.
     - For every retained/written entry, identify the action and likely error, and explain why current code, tests and git cannot supply that judgment cheaply. If either cannot be stated, it fails admission. Do not keep a historical pitfall already prevented by code, tests or tooling merely because it might recur.
-    - Do not mirror parameters, fields or behavior already explicit in one definition/assertion. A non-obvious cross-module boundary may merit a short rule. A code map retains location and responsibility, not interface inventories. Do not erase uniquely human decisions because their implementation exists.
+    - Reject low- or negative-ROI drag: symbol, parameter, field or constant inventories, single-bugfix micro-details, pixel-level UI prose, completed one-off migrations, and retired features fail admission. A code map retains location and responsibility, not interface inventories. Do not erase uniquely human decisions because their implementation exists.
     - Store current reality and human intent, not the agent's thought process. Troubleshooting narratives, trial history, dates/change batches, test counts, request IDs, build hashes, process snapshots, backlogs and unresolved task items fail admission.
-- **Separate two layers.** Code-provable reality belongs in `PRODUCT_SPEC.md` and `ARCHITECTURE.md`, without preferences or motives. Human-only intent belongs in `PROJECT_SOUL.md`, outside the factual areas of SPEC/ARCHITECTURE.
+- **Separate two layers and enforce single-source.** Code-provable reality belongs in `PRODUCT_SPEC.md` and `ARCHITECTURE.md`, without preferences or motives. Human-only intent belongs in `PROJECT_SOUL.md`, outside the factual areas of SPEC/ARCHITECTURE. Each fact or decision lives in at most one hot document—never mirror the same change across SPEC, ARCHITECTURE and SOUL.
     - Ask whether someone outside this conversation could establish it from the code. If yes, it is reality; otherwise it is intent.
-- **Entry shape**: one currently effective rule/fact and its necessary boundaries. Keep only rationale that changes a future judgment.
+- **Entry shape and anti-pseudo-compression**: one currently effective rule/fact and its necessary boundaries, concise enough to scan cleanly (aim for ≤180 chars per entry). Keep only rationale that changes a future judgment.
+    - Never chain semicolons or parentheticals to pack new implementation details into an existing bullet to hide line growth; extract the core invariant or split distinct rules.
     - If an entry mixes implementation, human decisions, rejected alternatives and history, evaluate them separately. Remove recoverable facts/process without losing effective intent; protecting intent is not a reason to retain the entire implementation mirror.
     - Merge repeated cases into their common rule. If a case establishes a distinct boundary, express that boundary as a condition rather than preserving its story.
     - Preserve a short verbatim user quotation only when it is the most precise statement of the rule.
@@ -28,10 +29,10 @@ Responsibilities are defined in [SKILL.md](../SKILL.md#three-documents). This re
     - Register decisions only in SOUL. If code has `[DECISION:<id>]` but SOUL lacks its rationale, list a one-line decision here marked rationale unconfirmed.
     - Dependency directions and verification entries must be checked against real imports and the real test stack, not hand-copied assumptions.
     - State a dependency prohibition as enforced only when an actual checking entry enforces it. Otherwise mark it a convention without automatic enforcement.
-- **PROJECT_SOUL** holds direction (core value, intended users, experience), non-goals, preferences, design agreements, UAT criteria, and decision rationale/rejected alternatives. A decision records the choice, obvious rejected approach, reason and code-marker ID; register it only here.
+- **PROJECT_SOUL** holds direction (core value, intended users, experience), non-goals, preferences, design agreements, UAT criteria, and decision rationale/rejected alternatives. A decision records the choice, obvious rejected approach, consequence and code-marker ID—no implementation walkthroughs; register it only here.
     - Keep design agreements together: applicable surfaces, system name/identity, project-relative resources, confirmed visual/interaction preferences, consequential tradeoffs/rejections and final prototype entry. Do not freeze machine-specific absolute paths as cross-machine constraints or duplicate agreements in preferences/general decisions.
     - Exact colors, spacing, fonts and components belong in the prototype/tokens/source, not a copied SOUL inventory. Confirmed but unimplemented design is intent, not an implemented SPEC feature.
-    - After explicit design finalization, read all of SOUL and merge confirmed design agreements in place. Retire overturned rationale as below, then reread and report. Do not modify unrelated intent or SPEC/ARCHITECTURE. Save still purifies all three documents.
+    - After explicit design finalization, read all of SOUL and merge confirmed design agreements in place. Retire overturned rationale as below, then reread and report. Do not modify unrelated intent or SPEC/ARCHITECTURE. Daily save syncs task changes; run `/exp save prune` for full-document purification.
     - If SOUL is absent, UI design finalization inside `clarify` may create only a project title and confirmed design agreements. Do not create SPEC/ARCHITECTURE to fill the system. Respect a task-specific writing prohibition and report memory unsaved.
     - UAT criteria express what to check and what passes. Put user requirements that can be checked this way here rather than duplicating them in preferences.
     - Mark direct preferences `[CONFIRMED]` and inferred ones `[INFERRED]`. Inferences cannot justify irreversible decisions. An agent's lesson from its own error is not a user preference.
@@ -59,68 +60,64 @@ The private `exp_pvt` edition and earlier versions named `exp` use the same thre
 
 ## `/exp save`
 
-**First read all three documents in full. Evaluate every section under full-document purification and calibrate the two layers against this task's diff/conversation. Finish all findings before applying persistence authorization and writing.** Examination is read-only; do not interrupt the user before both layers' proposed changes are known.
+Two modes share persistence rules below: **Daily save** (default `/exp save`, lightweight task-scoped sync plus doc-health check) and **Dedicated prune** (`/exp save prune` or an explicit full-cleanup request under `/exp save`, dedicated subtraction across all three documents). **Finish all read-only examination before applying persistence authorization and writing; do not interrupt the user before both layers' proposed changes are known.**
 
 Write in this order: **reality first (SPEC and ARCHITECTURE), then intent (SOUL and retired rationale)**. Otherwise SOUL motives can point to behavior not yet recorded.
 
 - **Retirement has two destinations, determined by content.**
-    - Overturned/dead decision rationale: cut it from SOUL into `doc/arxive/PROJECT_SOUL.md`, preserve its original words and add a brief overturning basis. Append in the same archive file, not a new task snapshot.
+    - Overturned/dead decision rationale—and, during `prune`, settled tactical/implementation-level SOUL decisions that have become codebase baseline with no realistic regression risk: cut from SOUL into `doc/arxive/PROJECT_SOUL.md`, preserving original words with a brief overturning or settled-baseline basis. Append in the same archive file, not a new task snapshot.
     - Other retired material (invalid SPEC contracts, outdated architecture, deleted implementation descriptions or entries failing admission): remove from the live location and let git retain it. Do not create another copy or require extra evidence merely for removal.
-    - Before removal/movement, establish a destination for every still-effective rule, condition and rejection reason. Identify the concrete hot-document entry, source symbol or test assertion, and actually read it. A filename, broad domain or generic destination shared by unrelated entries is insufficient. Keep any item whose destination is missing or unchecked.
 
-### Examine: full-document purification
+### Daily save (default)
 
-Every save starts here, in ordinary mode and nh. No code change, no new intent, a small diff or an expectation of no document edits does not waive full examination. Diffs locate changes but do not bound purification. Inspect code for concrete doubts and retirement destinations, not an exhaustive reread of all code.
+Daily save calibrates only this task's changes without a full-document scan.
 
-1. **Evaluate every section**, including paragraphs, lists, tables and indented details. Read large files in parts and recover truncated ranges. Classify effective meaning as retain, rewrite, merge or retire under admission/entry-shape rules. Having read everything is not having evaluated everything.
-2. **Deduplicate across documents** by concept: find duplicates, rewrite in place, merge, add only when necessary, then retire.
-    - Correct distortion in place against real sources, without an appended supplementary explanation. Check environment, entry and conditions before combining apparently conflicting branches into one unconditional assertion.
-    - Put a common rule in its proper authoritative location and combine applicable conditions. Keep only distinct factual contracts and human intent. Concatenating sentences in one bullet is not semantic deduplication; fewer lines alone prove nothing.
-    - Retire only for failed admission, not a feeling that content is useless. Verify destinations/authorization under retirement rules. Preserve uncertain entries, report the unfinished judgment, and do not call conservative retention a passed admission check.
+1. **Read relevant sections**: inspect the task diff/commits and conversation, then read the corresponding sections of the three documents.
+2. **Default to no write**: add or update an entry only if this task introduced or changed a non-obvious cross-module invariant, architectural boundary/verification entry, or human intent/decision rationale that code, tests and git cannot cheaply supply.
+3. **Sync in place concisely**: absorb reality changes into SPEC/ARCHITECTURE and stable intent/decisions into SOUL in one authoritative location only—never copy the same change across multiple docs or chain clauses into existing bullets. Retire directly overturned rationale to `doc/arxive/PROJECT_SOUL.md`, remove directly invalidated contracts, and fix obvious drift encountered in passing.
 
-### Examine: reality changes
+### Dedicated prune (`/exp save prune`)
 
-1. **Reconcile**: use the task diff/conversation to locate likely changes and retired material, then check other existing declarations for obvious distortion. Investigate code only for concrete doubts.
-    - There is no recorded or guessed last-sync point. The diff is a primary clue, not a scope ceiling; correct older drift once discovered.
-    - Finish when task-related content is calibrated and no discovered document/code contradiction remains. Do not reread all code on every save to prove absolute repository-wide consistency.
-2. **Product alignment**: absorb valuable stable contracts into SPEC's existing sections, preferring rewrite/merge over additions. Add entries only for independent meaning, and adjust obsolete contracts under admission/SPEC conventions.
-3. **Architecture alignment**: verify whether responsibilities, core data, dependency boundaries or verification entries actually changed, using real imports and test infrastructure.
+Dedicated prune exists solely for subtraction, single-source consolidation and raising high-ROI signal density. Run in a clean context or per-document pass; never mix in new feature documentation.
 
-### Examine: intent changes
-
-1. Extract stable cross-task preferences, confirmed design agreements, user-provided/revised UAT criteria, tradeoff decisions, rejected approaches/reasons, direction and non-goal changes. One-off typos, incorrectly written task requirements, task-only details, agent trial history and generic lessons do not belong in SOUL.
-2. Compare concepts with existing entries, not just keywords. If wording describes the same pitfall, merge/correct that existing entry rather than adding another.
-3. Preserve the order: deduplicate -> merge -> add -> handle obsolete content.
-4. Correct overturned or incomplete entries in place. Distinguish an originally wrong conclusion from a formerly correct one whose environment changed. For the latter, incorporate the new boundary into the current complete rule; this is not an overturning or archive event, and does not need a supplement paragraph.
+1. **Read all three hot documents in full** (reading large files in parts to recover truncated ranges). Evaluate every section, table and bullet across both layers.
+2. **Invert the burden of proof**: treat every existing entry as a retirement candidate by default; retain it only if it re-passes admission—you can name the concrete future action that would go wrong or require re-asking the user without it.
+3. **Purge low/negative-ROI drag and cross-doc duplicates**:
+    - Remove retired features, code/field/symbol mirrors, pixel-level UI prose (point to prototype/source), completed one-off migrations, and generic engineering lessons.
+    - Deduplicate across SPEC, ARCHITECTURE and SOUL by concept so each rule/fact has one authoritative home.
+    - De-compress oversized entries (>180 chars or chained clauses): strip implementation details back to the core invariant or split distinct rules.
+4. **Retire settled or overturned SOUL decisions**: archive overturned rationale and settled tactical/implementation-level decisions (now codebase baseline with no realistic regression risk) into `doc/arxive/PROJECT_SOUL.md`; delete other admission-failing material.
+5. **Check concrete doubts without freezing bloat**: inspect code/tests only for genuine doubts (such as whether a feature is retired or already enforced by code/tests). Keep genuinely uncertain confirmed user preferences/intent until the user decides, rather than letting caution retain low-ROI mirrors.
 
 ### Persistence authorization
 
 - **Ordinary mode**: combine all unsettled items across the three documents into one pre-action card, then write after one decision. Do not reconfirm existing authorization. Include:
     - Factual edits: sections to rewrite, merge, add or remove.
     - Intent edits: direction/non-goals, overturning confirmed preferences, new/reversed rationale and content removals not already decided.
-    - Retirement: removals plus archived rationale and its overturning basis. Summarize admission-failing removals by category/count; individually identify confirmed preferences, rejection reasons and still-effective constraints moving to code/tests.
+    - Retirement: removals plus archived rationale (overturned or settled tactical SOUL candidates) and their basis. Summarize admission-failing removals by category/count; individually identify confirmed preferences, rejection reasons and tactical archival candidates.
     - Whether to persist intent, as part of that same decision rather than another round.
+    - `/exp save prune` in ordinary mode always presents this single pre-action card before writing.
 - **nh** automatically synchronizes reality and persists stable intent/decisions explicitly expressed by the user in this task. Routine rewriting, merging, removal of admission-failing material, and evidence-backed, authorized retirement proceed without another save/SOUL approval.
-    - Confirmed preferences and rejection reasons may be merged/rewritten, but deletion still needs retirement authorization. Apply the [execution rules](../SKILL.md#execution-rules).
+    - Confirmed preferences and rejection reasons may be merged/rewritten, but deletion/archival still needs retirement authorization. Apply the [execution rules](../SKILL.md#execution-rules).
     - New inferred preferences/motives are closure candidates only. Do not write them automatically or block already-authorized work for them.
 - **Retirement authorization**: keep unapproved retirement candidates in place. Do not force deletion/movement merely to claim autonomous completion.
 
 ### Persistence and closure
 
-1. Write in the fixed layer order, reread and compare with the prior content. Even when no write is needed, provide full-examination conclusions; an intended write is not persistence.
-    - **Completion criteria**: effective meaning across the full documents was evaluated, discovered distortion repaired, and merges preserve conditions/authorization/rejections while removing duplication. Approved retirement is complete; effective meaning has destinations and original overturned/dead rationale is archived. Report any unevaluated/unchecked scope instead of claiming completed purification.
-    - **Purification evidence**: report before/after `wc -m` per document and counts of removals/merges/rewrites with the counting basis. For unchanged documents give section-by-section findings. These are supporting evidence, not substitutes for the criteria or a shrinkage target. Report them in conversation; do not create a persistent ledger.
+1. Write in the fixed layer order, reread and compare with the prior content.
+    - **Daily save closure & doc-health check (soft warning, never a blocking gate)**: even when no write is needed, state the calibration result, then measure the three hot documents (`wc -m` per file + total, and max single-entry character length). If **any single hot doc > 8,000 chars**, **three-doc total > 18,000 chars**, or **any single entry > 180 chars**, report the exact triggered metrics and place `/exp save prune` **first as the `(Recommended)` native closing option** (via the host's native choice control). In `nh` without `deploy`, deliver that native closing option at completion; with `nh deploy`, carry the warning into completion without blocking deployment.
+    - **Prune completion & evidence**: confirm every section was re-evaluated under the inverted burden of proof, duplicates/oversized entries were resolved and approved retirements completed; report before/after `wc -m` and max entry length per doc, plus counts of removals/merges/rewrites/archived SOUL decisions with counting basis. Report any unevaluated scope instead of claiming completed prune.
 2. **Write the documents yourself.** The author of the changes understands their semantics. Do not delegate document rewriting to a subagent or external CLI cold-reading only a diff; it is costly and encourages empty generalizations.
 3. **Finish this task's reviewers after persistence evidence exists.** Use only task-owned reviewer identifiers actually returned for this task and retained in the conversation. Do not infer ownership from names, time or unrelated agent lists.
     - Retrieve complete results from any still-running review before cleanup; follow [review.md](review.md) for unresolved status. Do not dispose of an active review to conceal missing results.
     - If the host provides a native close/dispose capability, apply it only to the identified completed native review subagents; for any task-owned external review CLI task, confirm it has exited. Do not delete user conversations, unrelated agents or retained review evidence. Keep any durable report file.
     - Report each cleanup result or unavailable capability. Uncertain ownership means do not clean it up. Cleanup failure does not invalidate an otherwise completed save.
-4. **Close and hand off**: report edited sections, completion/purification evidence, retirement outcomes (category counts for failed admission; concrete destinations for effective constraints now in code/tests), SOUL additions/merges/corrections and reviewer cleanup. With `nh deploy`, hand off to deploy before [final task completion](../SKILL.md#stage-map). Otherwise offer closing choices; ordinary save with a releasable version must offer deploy. Required unanswered choices follow the [execution rules](../SKILL.md#execution-rules).
+4. **Close and hand off**: report edited sections, save/prune evidence, retirement outcomes, SOUL updates and reviewer cleanup. With `nh deploy`, hand off to deploy before [final task completion](../SKILL.md#stage-map). Otherwise offer closing choices (putting `/exp save prune` first when daily save triggered a doc-health threshold; ordinary save with a releasable version offers deploy). Required unanswered choices follow the [execution rules](../SKILL.md#execution-rules).
 
 ### Boundaries
 
 - Save does not change product code. Report obsolete code and return it to dev/fix under verification.
-- State that a layer needs no write only after full purification establishes that. Do not invent updates for ceremony.
+- Report no write when daily save or prune finds nothing needing change. Do not invent updates for ceremony.
 - Save maintains documents and finishes task-owned reviewers; it does not include git commit, push or deployment. Independent review reads its source under [review.md](review.md#source-view-and-dispatch), without an automatic publication prerequisite.
 
 ## Templates
