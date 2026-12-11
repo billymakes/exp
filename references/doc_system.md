@@ -80,14 +80,15 @@ Daily save calibrates only this task's changes without a full-document scan.
 
 Dedicated prune exists solely for subtraction, single-source consolidation and raising high-ROI signal density. Run in a clean context or per-document pass; never mix in new feature documentation.
 
-1. **Read all three hot documents in full** (reading large files in parts to recover truncated ranges). Evaluate every section, table and bullet across both layers.
-2. **Invert the burden of proof**: treat every existing entry as a retirement candidate by default; retain it only if it re-passes admission—you can name the concrete future action that would go wrong or require re-asking the user without it.
-3. **Purge low/negative-ROI drag and cross-doc duplicates**:
+1. **Ground longitudinal context before cutting**: consult available longitudinal project history—an installed user-history/knowledge MCP (such as Askive) when available, or targeted `git log` and `doc/arxive/PROJECT_SOUL.md`—to understand the project's evolution, major pivots and recurring human motivations so pruning preserves load-bearing historical guardrails rather than judging only from a horizontal code snapshot.
+2. **Read all three hot documents in full** (reading large files in parts to recover truncated ranges). Evaluate every section, table and bullet across both layers.
+3. **Invert the burden of proof**: treat every existing entry as a retirement candidate by default; retain it only if it re-passes admission—you can name the concrete future action that would go wrong or require re-asking the user without it.
+4. **Purge low/negative-ROI drag and cross-doc duplicates**:
     - Remove retired features, code/field/symbol mirrors, pixel-level UI prose (point to prototype/source), completed one-off migrations, and generic engineering lessons.
     - Deduplicate across SPEC, ARCHITECTURE and SOUL by concept so each rule/fact has one authoritative home.
     - De-compress oversized entries (>180 chars or chained clauses): strip implementation details back to the core invariant or split distinct rules.
-4. **Retire settled or overturned SOUL decisions**: archive overturned rationale and settled tactical/implementation-level decisions (now codebase baseline with no realistic regression risk) into `doc/arxive/PROJECT_SOUL.md`; delete other admission-failing material.
-5. **Check concrete doubts without freezing bloat**: inspect code/tests only for genuine doubts (such as whether a feature is retired or already enforced by code/tests). Keep genuinely uncertain confirmed user preferences/intent until the user decides, rather than letting caution retain low-ROI mirrors.
+5. **Retire settled or overturned SOUL decisions**: archive overturned rationale and settled tactical/implementation-level decisions (now codebase baseline with no realistic regression risk) into `doc/arxive/PROJECT_SOUL.md`; delete other admission-failing material.
+6. **Check concrete doubts without freezing bloat**: inspect code/tests only for genuine doubts (such as whether a feature is retired or already enforced by code/tests). Keep genuinely uncertain confirmed user preferences/intent until the user decides, rather than letting caution retain low-ROI mirrors.
 
 ### Persistence authorization
 
